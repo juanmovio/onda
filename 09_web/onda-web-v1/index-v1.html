@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>onda — sonido que se expande</title>
+<meta name="claude:search" content="Tienda online de onda, una marca de audio: auriculares in-ear onda uno, headset onda pro y parlante portátil onda ola. Se recorren los productos con animaciones de renders 3D al hacer scroll, se comparan specs, se arma el carrito, se inicia sesión y se completa una compra de demostración. Estética oscura y cinematográfica en carbón, hueso y rojo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,200;0,300;0,400;0,500;0,700;0,850;1,200;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#131211;--bg2:#1C1B19;--bg3:#24221F;--line:#33312D;--ink:#EEEBE4;--mute:#A29C93;--dim:#6E6A64;--red:#B3322A;--red2:#D9473D;--cream:#F4EDE4;--carb:#1C1B19;--nacar:#D6D1C7;--mono:'IBM Plex Mono',Consolas,monospace;--r:14px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Urbanist',system-ui,sans-serif;overflow-x:clip}
+img,video,canvas{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--carb);font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s,background .25s,color .25s,border-color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}.btn.red:hover{background:var(--red2);border-color:var(--red2)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#5a5650}.btn.ghost:hover{border-color:var(--ink)}
+.btn.sm{min-height:40px;padding:0 18px;font-size:15px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.view{display:none}.view.on{display:block}
+h1,h2,h3{margin:0;font-weight:300;letter-spacing:-.02em;line-height:1.05}
+.h2{font-size:clamp(34px,5vw,64px);font-weight:250}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:56ch}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);font-size:16px}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
+label{display:block;font-size:14px;color:var(--mute);margin:0 0 6px}
+.field{margin-bottom:16px}
+.err{color:var(--red2);font-size:14px;margin-top:6px;min-height:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="iso" viewBox="-54 -54 196 108"><path d="M-46 0 A46 46 0 0 1 46 0" stroke="var(--crest,#EEEBE4)" stroke-width="8" fill="none"/><path d="M46 0 A46 46 0 0 0 138 0" stroke="#B3322A" stroke-width="8" fill="none"/></symbol>
+<symbol id="wm" viewBox="-6 -71 459 190"><g fill="none" stroke="currentColor" stroke-width="9"><circle cx="50" cy="39" r="47.2"/><path d="M120 11 V111"/><path d="M120 111 V61 A46 46 0 0 1 212 61 V111"/><circle cx="282" cy="39" r="47.2"/><path d="M328 -63 V89"/><circle cx="398" cy="61" r="47.2"/><path d="M444 11 V111"/></g></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.5-9 9-9 9z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.5 7.5-8 9-4.5-1.5-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M17 10l4 4M21 10l-4 4"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+</svg>
+
+<!-- carga -->
+<style>
+#loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .7s,visibility .7s}
+#loader.out{opacity:0;visibility:hidden}
+#loader svg{width:min(260px,60vw);height:auto;overflow:visible}
+#loader path{stroke-dasharray:150;stroke-dashoffset:150;animation:draw 1.4s cubic-bezier(.6,0,.2,1) forwards}
+#loader path+path{animation-delay:.55s}
+#loader .bar{width:160px;height:2px;background:var(--line);margin:28px auto 0;overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+#loader .mono{text-align:center;margin-top:14px;font-size:11px}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+<div id="loader" role="status" aria-live="polite">
+<div>
+<svg viewBox="-54 -54 196 108"><path d="M-46 0 A46 46 0 0 1 46 0" stroke="#EEEBE4" stroke-width="8" fill="none"/><path d="M46 0 A46 46 0 0 0 138 0" stroke="#B3322A" stroke-width="8" fill="none"/></svg>
+<div class="bar"><i id="ldbar"></i></div>
+<div class="mono" id="ldtxt">cargando 0%</div>
+</div>
+</div>
+
+<!-- barra de anuncios + navegación -->
+<style>
+.promo{background:var(--red);color:#fff;font-size:14px;text-align:center;padding:8px 16px;overflow:hidden;white-space:nowrap}
+.promo span{display:inline-block;animation:promo 18s linear infinite}
+@keyframes promo{0%,28%{transform:translateY(0)}33%,61%{transform:translateY(-1.55em)}66%,95%{transform:translateY(-3.1em)}100%{transform:translateY(0)}}
+.promo div{height:1.55em;line-height:1.55em;overflow:hidden}
+.promo b{font-weight:600}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(19,18,17,.72);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid rgba(255,255,255,.06);transition:background .3s}
+.nav .in{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.logo svg.i{width:46px;height:26px}.logo svg.w{width:74px;height:31px}
+.nav ul{list-style:none;display:flex;gap:4px;margin:0 auto;padding:0}
+.nav ul a,.nav ul button{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:15.5px;color:#cfcac2;background:none;border:0}
+.nav ul a:hover,.nav ul button:hover,.nav ul a.cur{color:var(--ink);background:rgba(255,255,255,.07)}
+.tools{display:flex;gap:4px;align-items:center;margin-left:auto}
+.nav ul+.tools{margin-left:0}
+.tbtn{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:none;color:var(--ink)}
+.tbtn:hover{background:rgba(255,255,255,.08)}
+.badge{position:absolute;top:4px;right:2px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--red);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.badge.on{transform:scale(1)}
+.badge.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.45)}}
+.uname{font-size:14px;color:var(--mute);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#burger{display:none}
+.mega{position:absolute;left:0;right:0;top:100%;background:rgba(19,18,17,.97);border-bottom:1px solid var(--line);padding:26px 0 30px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:.25s}
+.mega.on{opacity:1;visibility:visible;transform:none}
+.mega .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.8fr);gap:18px}
+.mega a{display:block;text-decoration:none;border-radius:var(--r);padding:14px;background:var(--bg2);border:1px solid transparent;transition:border-color .2s}
+.mega a:hover{border-color:#4a4743}
+.mega img{width:100%;aspect-ratio:16/10;object-fit:contain;margin-bottom:10px}
+.mega b{font-weight:500;font-size:17px;display:block}
+.mega small{color:var(--mute);font-size:14px}
+.mega .side{display:flex;flex-direction:column;gap:10px;justify-content:center;padding-left:10px}
+.mega .side a{background:none;padding:6px 0;color:var(--mute)}.mega .side a:hover{color:var(--ink)}
+@media(max-width:920px){.nav ul{display:none}#burger{display:grid}.uname{display:none}}
+.mnav{position:fixed;inset:0;z-index:60;background:var(--bg);padding:20px;transform:translateX(100%);transition:transform .4s cubic-bezier(.6,0,.2,1);overflow:auto}
+.mnav.on{transform:none}
+.mnav .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.mnav a{display:flex;justify-content:space-between;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-size:26px;font-weight:300}
+</style>
+<div class="promo" aria-label="Promociones"><div><span>Envío gratis a todo el país desde $150.000<br><b>6 cuotas sin interés</b> en toda la línea<br>Devolución gratis durante 30 días</span></div></div>
+<header class="nav" id="nav">
+<div class="wrap in">
+<a class="logo" href="#inicio" aria-label="onda, inicio"><svg class="i"><use href="#iso"/></svg><svg class="w"><use href="#wm"/></svg></a>
+<ul>
+<li><button id="megaBtn" aria-expanded="false" aria-controls="mega">Productos</button></li>
+<li><a href="#comparar">Comparar</a></li>
+<li><a href="#marca">Marca</a></li>
+<li><a href="#proximamente">Próximamente</a></li>
+<li><a href="#soporte">Soporte</a></li>
+</ul>
+<div class="tools">
+<button class="tbtn" id="searchBtn" aria-label="Buscar"><svg class="ico"><use href="#i-search"/></svg></button>
+<button class="tbtn" id="favBtn" aria-label="Favoritos"><svg class="ico"><use href="#i-heart"/></svg><span class="badge" id="favCount">0</span></button>
+<button class="tbtn" id="userBtn" aria-label="Mi cuenta"><svg class="ico"><use href="#i-user"/></svg></button>
+<span class="uname" id="uname"></span>
+<button class="tbtn" id="cartBtn" aria-label="Carrito"><svg class="ico"><use href="#i-bag"/></svg><span class="badge" id="cartCount">0</span></button>
+<button class="tbtn" id="burger" aria-label="Menú"><svg class="ico"><use href="#i-menu"/></svg></button>
+</div>
+</div>
+<div class="mega" id="mega"><div class="wrap g" id="megaGrid"></div></div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Menú">
+<div class="top"><a class="logo" href="#inicio" style="border:0;padding:0"><svg class="i"><use href="#iso"/></svg><svg class="w"><use href="#wm"/></svg></a><button class="tbtn" id="mclose" aria-label="Cerrar menú"><svg class="ico"><use href="#i-x"/></svg></button></div>
+<a href="#uno">onda uno <svg class="ico"><use href="#i-arrow"/></svg></a>
+<a href="#pro">onda pro <svg class="ico"><use href="#i-arrow"/></svg></a>
+<a href="#ola">onda ola <svg class="ico"><use href="#i-arrow"/></svg></a>
+<a href="#comparar">Comparar</a><a href="#marca">Marca</a><a href="#proximamente">Próximamente</a><a href="#soporte">Soporte y contacto</a><a href="#cuenta">Mi cuenta</a>
+</nav>
+
+<main>
+<!-- ============ INICIO ============ -->
+<section class="view" id="v-inicio" data-view="inicio">
+
+<style>
+.scrub{position:relative}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stick canvas{position:absolute;inset:0;width:100%;height:100%}
+.scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,18,17,.82) 0%,rgba(19,18,17,.35) 42%,rgba(19,18,17,0) 65%),linear-gradient(0deg,rgba(19,18,17,.9),rgba(19,18,17,0) 30%);pointer-events:none}
+.hero .scrim{background:linear-gradient(0deg,rgba(19,18,17,.95) 0%,rgba(19,18,17,0) 42%)}
+.hero-txt{position:absolute;left:0;right:0;bottom:clamp(28px,7vh,80px);text-align:center}
+.hero-txt .wm{width:min(420px,64vw);height:auto;aspect-ratio:459/190;margin:0 auto 6px;color:var(--ink);opacity:0;transform:translateY(30px)}
+.hero-txt h1{font-size:clamp(22px,3vw,34px);font-weight:250}
+.hero-txt .cta{display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap;opacity:0}
+.hint{position:absolute;top:22px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .4s}
+.hint i{width:1px;height:46px;background:linear-gradient(var(--ink),transparent);animation:hint 2s infinite}
+@keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.prog{position:absolute;right:clamp(14px,3vw,36px);top:50%;transform:translateY(-50%);width:2px;height:120px;background:rgba(255,255,255,.12)}
+.prog i{display:block;width:100%;height:0;background:var(--red)}
+.beat{position:absolute;left:clamp(20px,6vw,90px);bottom:clamp(40px,12vh,130px);max-width:min(560px,86vw);opacity:0;transform:translateY(24px);will-change:opacity,transform;pointer-events:none}
+.beat.top{bottom:auto;top:clamp(90px,16vh,170px)}
+.beat.r{left:auto;right:clamp(20px,6vw,90px);text-align:right}.beat.r p{margin-left:auto}.beat.r .row{justify-content:flex-end}
+.story.flip .scrim{transform:scaleX(-1)}
+@media(max-width:700px){.beat.r{right:auto;left:20px;text-align:left}.beat.r p{margin-left:0}.beat.r .row{justify-content:flex-start}}
+.beat .k{font-size:clamp(56px,10vw,150px);font-weight:200;line-height:.9;letter-spacing:-.045em}
+.beat .k em{font-style:normal;color:var(--red2);font-weight:850;letter-spacing:-.04em}
+.beat p{font-size:clamp(17px,1.5vw,20px);color:#d4cfc7;margin:14px 0 0;max-width:42ch}
+.beat .mono{margin-top:14px;display:block}
+.beat.live{pointer-events:auto}
+.beat .row{display:flex;gap:12px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.price{font-size:22px;font-weight:500}
+</style>
+<div class="scrub hero" id="heroScrub" style="height:260vh" data-seq="h" data-n="59" data-start="7" data-z=".8" data-fy=".12">
+<div class="stick">
+<canvas aria-label="La línea onda: parlante ola, headset pro y auriculares uno, iluminándose de a poco"></canvas>
+<div class="scrim"></div>
+<div class="hint" id="hint"><span class="mono">deslizá</span><i></i></div>
+<div class="hero-txt">
+<svg class="wm" id="heroWm"><use href="#wm"/></svg>
+<h1 id="heroH1">sonido que se expande.</h1>
+<div class="cta" id="heroCta"><a class="btn" href="#" data-scroll="linea">Ver la línea</a><a class="btn ghost" href="#comparar">Comparar modelos</a></div>
+</div>
+<div class="prog"><i></i></div>
+</div>
+</div>
+
+<!-- marquesina -->
+<style>
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg)}
+.marq div{display:flex;gap:44px;width:max-content;animation:marq 32s linear infinite;font-size:clamp(26px,3.4vw,44px);font-weight:200;color:#8d877e;white-space:nowrap}
+.marq svg{width:58px;height:32px;align-self:center}
+.marq b{color:var(--ink);font-weight:300}
+@keyframes marq{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<!-- la línea -->
+<style>
+.sec{padding:clamp(70px,10vw,130px) 0}
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.card{position:relative;border-radius:22px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s;--mx:50%;--my:30%}
+.card:hover{border-color:#4d4944}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(179,50,42,.22),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card .im{aspect-ratio:1/1;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 60%,#211f1c,#131211 70%);padding:18px;cursor:pointer}
+.card .im img{width:100%;height:100%;object-fit:contain;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.card:hover .im img{transform:scale(1.05) translateZ(30px)}
+.card .bd{padding:20px 22px 22px;display:grid;gap:4px}
+.card h3{font-size:28px;font-weight:300}
+.card h3 b{font-weight:850;color:var(--red2);letter-spacing:-.03em}
+.card .t{color:var(--mute)}
+.card .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.cuotas{font-size:14px;color:var(--mute)}
+.fav{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(19,18,17,.6);display:grid;place-items:center;color:var(--ink)}
+.fav.on svg{fill:var(--red2);stroke:var(--red2)}
+.tag{position:absolute;top:16px;left:16px;z-index:2;font-size:13px;padding:5px 11px;border-radius:999px;background:var(--ink);color:var(--carb);font-weight:600}
+.dots{display:flex;gap:6px}
+.dots i{width:14px;height:14px;border-radius:50%;border:1px solid #6b665f}
+</style>
+<section class="sec" id="linea">
+<div class="wrap">
+<div class="sechead"><div><span class="mono">La línea 2027</span><h2 class="h2" style="margin-top:10px">Tres formas de escuchar.</h2></div><p class="lead">Auriculares para la calle, un headset para encerrarte y un parlante para compartir. Los tres nacen del mismo trazo.</p></div>
+<div class="grid3" id="lineGrid"></div>
+</div>
+</section>
+
+<!-- historias por producto -->
+<div class="scrub story flip" id="sUno" style="height:340vh" data-seq="su" data-n="40" data-fx=".55">
+<div class="stick"><canvas aria-label="Los auriculares onda uno flotando sobre su estuche"></canvas><div class="scrim"></div>
+<div class="beat top r" data-a="0" data-b=".3"><span class="mono">onda uno · auriculares in-ear</span><div class="k">escuchá.</div></div>
+<div class="beat r" data-a=".3" data-b=".62"><div class="k">graves que <em>pegan.</em></div><p>Driver dinámico de 11 mm y cancelación activa de ruido híbrida. Lo de afuera se apaga; lo tuyo, no.</p></div>
+<div class="beat live r" data-a=".62" data-b="1.1"><div class="k">40 horas.</div><p>8 horas por carga y 32 más en el estuche. Diez minutos de carga, dos horas de música.</p><span class="mono">ANC híbrida · Bluetooth 5.4 · IPX5</span><div class="row"><span class="price" data-price="uno"></span><a class="btn sm" href="#uno">Ver onda uno</a><button class="btn sm ghost" data-add="uno">Agregar</button></div></div>
+<div class="prog"><i></i></div></div></div>
+
+<div class="scrub story" id="sPro" style="height:340vh" data-seq="sp" data-n="40" data-fx=".6">
+<div class="stick"><canvas aria-label="El headset onda pro con su aro de luz encendido"></canvas><div class="scrim"></div>
+<div class="beat top" data-a="0" data-b=".3"><span class="mono">onda pro · headset inalámbrico</span><div class="k">el mundo, <em>en</em> pausa.</div></div>
+<div class="beat" data-a=".3" data-b=".62"><div class="k">piel.</div><p>Almohadillas de cuero con espuma viscoelástica que sellan el ruido, y una vincha de acero que no se siente.</p></div>
+<div class="beat live" data-a=".62" data-b="1.1"><div class="k">a solas.</div><p>Un aro de luz que respira con lo que escuchás. 2,4 GHz sin demora para jugar, Bluetooth para todo lo demás.</p><span class="mono">Drivers 50 mm · Micrófono boom · 60 h</span><div class="row"><span class="price" data-price="pro"></span><a class="btn sm" href="#pro">Ver onda pro</a><button class="btn sm ghost" data-add="pro">Agregar</button></div></div>
+<div class="prog"><i></i></div></div></div>
+
+<div class="scrub story" id="sOla" style="height:340vh" data-seq="so" data-n="40" data-fx=".5">
+<div class="stick"><canvas aria-label="El parlante onda ola: malla tejida y su extremo con radiador pasivo"></canvas><div class="scrim"></div>
+<div class="beat top" data-a="0" data-b=".3"><span class="mono">onda ola · parlante portátil</span><div class="k">a pulso.</div></div>
+<div class="beat" data-a=".3" data-b=".62"><div class="k">malla <em>tejida.</em></div><p>Una piel de hilo cruzado que deja pasar el sonido y aguanta todo: polvo, arena y agua (IP67).</p></div>
+<div class="beat live" data-a=".62" data-b="1.1"><div class="k">late.</div><p>Doble radiador pasivo que se mueve con cada golpe de bajo. 24 horas de batería y carga tu celu.</p><span class="mono">40 W · IP67 · 24 h · Power bank</span><div class="row"><span class="price" data-price="ola"></span><a class="btn sm" href="#ola">Ver onda ola</a><button class="btn sm ghost" data-add="ola">Agregar</button></div></div>
+<div class="prog"><i></i></div></div></div>
+
+<!-- reels -->
+<style>
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.reels{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.reels>*{scroll-snap-align:center}}
+.reel{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:9/16}
+.reel video{width:100%;height:100%;object-fit:cover}
+.reel .snd{position:absolute;right:12px;bottom:12px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(19,18,17,.7);color:var(--ink);display:grid;place-items:center;backdrop-filter:blur(6px)}
+.reel .lab{position:absolute;left:14px;top:14px;font-size:14px;background:rgba(19,18,17,.6);padding:5px 11px;border-radius:999px;backdrop-filter:blur(6px)}
+.reel .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12)}
+.reel .bar i{display:block;height:100%;width:0;background:var(--red)}
+</style>
+<section class="sec" style="padding-top:clamp(80px,10vw,120px)">
+<div class="wrap">
+<div class="sechead"><div><span class="mono">En movimiento</span><h2 class="h2" style="margin-top:10px">Subile el volumen.</h2></div><p class="lead">Tocá el parlantito de cada video para escucharlo con sonido.</p></div>
+<div class="reels" id="reels"></div>
+</div>
+</section>
+
+<!-- quiz -->
+<style>
+.quiz{position:relative;border-radius:28px;overflow:hidden;background:var(--cream);color:var(--carb);padding:clamp(28px,5vw,64px);min-height:520px}
+.quiz canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.quiz .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,70px);align-items:center}
+@media(max-width:860px){.quiz .in{grid-template-columns:minmax(0,1fr)}}
+.quiz .mono{color:#7a746b}
+.quiz h2{font-size:clamp(40px,6vw,80px);font-weight:200;letter-spacing:-.04em}
+.quiz h2 b{font-weight:850;color:var(--red)}
+.qbox{background:#fff;border-radius:20px;padding:clamp(20px,3vw,32px);box-shadow:0 30px 80px -30px rgba(28,27,25,.35)}
+.qstep{font-size:14px;color:#7a746b;margin-bottom:8px}
+.qbox h3{font-size:clamp(24px,2.6vw,32px);font-weight:400;margin-bottom:18px}
+.qopts{display:grid;gap:10px}
+.qopts button{text-align:left;min-height:56px;padding:12px 18px;border-radius:14px;border:1px solid #ddd6cb;background:var(--cream);color:var(--carb);font-size:17px;transition:.2s;display:flex;justify-content:space-between;align-items:center}
+.qopts button:hover{border-color:var(--carb);transform:translateX(4px)}
+.qres{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center}
+.qres img{background:var(--carb);border-radius:16px;aspect-ratio:1;object-fit:contain;padding:8px;width:100%}
+.qres .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.qres .btn.ghost{color:var(--carb);border-color:#bdb5a9}
+.qdots{display:flex;gap:6px;margin-bottom:18px}.qdots i{height:3px;flex:1;background:#e5dfd5;border-radius:2px}.qdots i.on{background:var(--red)}
+</style>
+<section class="sec" style="padding-top:0">
+<div class="wrap">
+<div class="quiz" id="quiz">
+<canvas id="quizWave" aria-hidden="true"></canvas>
+<div class="in">
+<div><span class="mono">Test de 30 segundos</span><h2 style="margin-top:12px">¿Cuál es <b>tu</b> onda?</h2><p style="font-size:19px;color:#4A4743;max-width:38ch;margin-top:16px">Tres preguntas y te decimos qué onda va con cómo escuchás. Mové el mouse sobre la onda: también responde.</p></div>
+<div class="qbox" id="qbox" aria-live="polite"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- beneficios -->
+<style>
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.perks div{background:var(--bg);padding:30px 24px;display:grid;gap:6px}
+.perks svg{width:30px;height:30px;color:var(--red2);margin-bottom:8px}
+.perks b{font-weight:500;font-size:18px}
+.perks span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.perks{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="perks">
+<div><svg class="ico"><use href="#i-truck"/></svg><b>Envío gratis</b><span>A todo el país desde $150.000. En CABA llega en 24 a 48 h.</span></div>
+<div><svg class="ico"><use href="#i-card"/></svg><b>6 cuotas sin interés</b><span>Con todas las tarjetas de crédito, y 10% off pagando por transferencia.</span></div>
+<div><svg class="ico"><use href="#i-shield"/></svg><b>2 años de garantía</b><span>Oficial onda. Si algo falla, lo cambiamos.</span></div>
+<div><svg class="ico"><use href="#i-back"/></svg><b>30 días para probarlo</b><span>Si no es tu onda, lo devolvés sin costo.</span></div>
+</div>
+
+<!-- próximamente teaser + accesorios -->
+<style>
+.soon{position:relative;border-radius:28px;overflow:hidden;background:#0d0c0b;border:1px solid var(--line);padding:clamp(30px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:center;min-height:440px}
+@media(max-width:860px){.soon{grid-template-columns:minmax(0,1fr)}}
+.rings{position:relative;aspect-ratio:1;max-width:420px;width:100%;margin:auto}
+.rings i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(179,50,42,.55);animation:ring 4s cubic-bezier(.2,.6,.3,1) infinite;opacity:0}
+.rings i:nth-child(2){animation-delay:1s}.rings i:nth-child(3){animation-delay:2s}.rings i:nth-child(4){animation-delay:3s}
+.rings svg{position:absolute;inset:38% 24%;width:52%;height:24%}
+@keyframes ring{0%{transform:scale(.25);opacity:0}20%{opacity:1}100%{transform:scale(1);opacity:0}}
+.count{display:flex;gap:clamp(10px,2vw,22px);margin:24px 0}
+.count div{display:grid;text-align:center;min-width:64px}
+.count b{font-size:clamp(36px,5vw,60px);font-weight:200;line-height:1;font-variant-numeric:tabular-nums}
+.count span{font-size:13px;color:var(--mute);margin-top:6px}
+.nf{display:flex;gap:10px;max-width:460px;flex-wrap:wrap}.nf input{flex:1 1 220px}
+.acc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.acc{grid-template-columns:minmax(0,1fr)}}
+.acc article{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:12px}
+.acc img{border-radius:12px;aspect-ratio:1;object-fit:cover;width:100%}
+.acc b{font-weight:500;display:block}.acc small{color:var(--mute);display:block;margin-bottom:8px}
+</style>
+<section class="sec">
+<div class="wrap">
+<div class="soon">
+<div><span class="mono">Próximamente · marzo 2027</span><h2 class="h2" style="margin-top:12px">onda <b style="font-weight:850;color:var(--red2)">eco</b>.<br>El sonido, en casa.</h2><p class="lead" style="margin-top:14px">Un parlante con Wi-Fi para llenar tu casa. Todavía no lo mostramos: anotate y sé de los primeros en verlo.</p>
+<div class="count" data-count></div>
+<form class="nf" data-notify><label class="sr" for="nf1">Tu email</label><input id="nf1" type="email" placeholder="tu@email.com" required><button class="btn red">Avisame</button></form><p class="err" data-msg></p></div>
+<div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><svg><use href="#iso"/></svg></div>
+</div>
+</div>
+</section>
+<section class="sec" style="padding-top:0">
+<div class="wrap">
+<div class="sechead"><div><span class="mono">Accesorios</span><h2 class="h2" style="margin-top:10px;font-size:clamp(30px,4vw,48px)">Para que dure más.</h2></div></div>
+<div class="acc" id="accGrid"></div>
+</div>
+</section>
+</section>
+
+<!-- ============ PRODUCTO ============ -->
+<style>
+.crumbs{display:flex;gap:8px;font-size:14px;color:var(--mute);padding:22px 0 18px;flex-wrap:wrap}
+.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.pd{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+@media(max-width:920px){.pd{grid-template-columns:minmax(0,1fr)}}
+.gal{position:sticky;top:90px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px}
+@media(max-width:920px){.gal{position:static;grid-template-columns:minmax(0,1fr)}.thumbs{order:2;flex-direction:row!important;overflow-x:auto}}
+.thumbs{display:flex;flex-direction:column;gap:10px}
+@media(min-width:921px){.thumbs{height:0;min-height:100%;overflow-y:auto;scrollbar-width:none}}
+.thumbs button{flex:none;width:76px;height:76px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);padding:4px;opacity:.6;transition:.2s;position:relative}
+.thumbs button.on,.thumbs button:hover{opacity:1;border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.thumbs .vid::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;left:6px}
+.main{position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#22201d,#131211 70%);aspect-ratio:1/1;cursor:zoom-in;border:1px solid var(--line)}
+.main img,.main video{width:100%;height:100%;object-fit:contain;transition:transform .2s,opacity .35s}
+.main.zoom img{transform:scale(2)}
+.main .nav2{position:absolute;inset:auto 12px 12px auto;display:flex;gap:8px}
+.main .nav2 button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(19,18,17,.7);color:var(--ink);display:grid;place-items:center}
+.main .cnt{position:absolute;left:14px;bottom:14px;font-size:13px;color:var(--mute);font-family:var(--mono)}
+.info h1{font-size:clamp(44px,5.4vw,72px);font-weight:250;letter-spacing:-.04em}
+.info h1 b{font-weight:850;color:var(--red2)}
+.info .sub{font-size:19px;color:var(--mute);margin:8px 0 20px}
+.info .pr{font-size:34px;font-weight:400}
+.info .old{color:var(--dim);text-decoration:line-through;font-size:18px;margin-left:8px}
+.opt{margin:22px 0}
+.opt .lbl{font-size:15px;color:var(--mute);margin-bottom:10px}
+.opt .lbl b{color:var(--ink);font-weight:500}
+.sw{display:flex;gap:12px}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid transparent;padding:3px;background:none;position:relative}
+.sw button i{display:block;width:100%;height:100%;border-radius:50%;border:1px solid #5d5952}
+.sw button.on{border-color:var(--ink)}
+.sw button.na::after{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:1.5px;background:var(--mute);transform:rotate(45deg)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;height:48px}
+.qty button{width:44px;height:46px;border:0;background:none;color:var(--ink);display:grid;place-items:center}
+.qty span{min-width:30px;text-align:center;font-variant-numeric:tabular-nums}
+.buy{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.buy .btn{flex:1 1 200px}
+.ship{border:1px solid var(--line);border-radius:16px;padding:16px;margin:18px 0}
+.ship form{display:flex;gap:8px;margin-top:10px}.ship input{flex:1}
+.ship .res{font-size:15px;color:var(--mute);margin-top:10px}
+.hl{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.hl li{display:flex;gap:10px;align-items:flex-start;color:#d8d3cb}
+.hl svg{width:20px;height:20px;color:var(--red2);flex:none;margin-top:2px}
+.tabs{margin-top:clamp(50px,8vw,90px);border-top:1px solid var(--line)}
+.tabs [role=tablist]{display:flex;gap:6px;overflow-x:auto;padding:18px 0}
+.tabs [role=tab]{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;white-space:nowrap}
+.tabs [role=tab][aria-selected=true]{background:var(--ink);color:var(--carb);border-color:var(--ink)}
+.tabs [role=tabpanel]{padding:18px 0 10px}
+.spec{width:100%;border-collapse:collapse;max-width:860px}
+.spec td{padding:14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.spec td:first-child{color:var(--mute);width:36%;padding-right:20px}
+.box{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;max-width:860px}
+.box div{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:10px;align-items:center}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center;padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line)}
+.feat:nth-child(even) .fi{order:2}
+@media(max-width:820px){.feat{grid-template-columns:minmax(0,1fr)}.feat:nth-child(even) .fi{order:0}}
+.feat .fi{border-radius:22px;overflow:hidden;background:#000;aspect-ratio:4/5}
+.feat .fi img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.feat .fi.in img{transform:scale(1.04)}
+.feat h3{font-size:clamp(46px,6vw,88px);font-weight:200;letter-spacing:-.045em}
+.feat h3 em{font-style:normal;font-weight:850;color:var(--red2)}
+.feat p{color:var(--mute);font-size:18px;max-width:44ch}
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(19,18,17,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .4s}
+.sbar.on{transform:none}
+.sbar .wrap{display:flex;align-items:center;gap:16px;height:72px}
+.sbar img{width:52px;height:52px;object-fit:contain;border-radius:10px;background:var(--bg2)}
+.sbar .nm{font-weight:500}.sbar .pp{color:var(--mute);font-size:14px}
+.sbar .btn{margin-left:auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-size:19px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:28px;font-weight:200;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 20px;color:var(--mute);max-width:70ch}
+.related{margin-top:30px}
+</style>
+<section class="view" id="v-producto" data-view="producto"><div class="wrap" id="pdWrap"></div></section>
+<div class="sbar" id="sbar"><div class="wrap"></div></div>
+
+<!-- ============ COMPARAR ============ -->
+<style>
+.cmp{background:var(--cream);color:var(--carb)}
+.cmp .mono{color:#7a746b}
+.cmpt{width:100%;border-collapse:collapse;min-width:640px}
+.cmpt th,.cmpt td{padding:16px 14px;border-bottom:1px solid #ddd6cb;text-align:left;vertical-align:top}
+.cmpt thead th{vertical-align:bottom;border-bottom:2px solid var(--carb)}
+.cmpt thead img{width:100%;max-width:180px;aspect-ratio:1;object-fit:contain;background:var(--carb);border-radius:14px;padding:6px;margin-bottom:10px}
+.cmpt thead b{font-size:24px;font-weight:300;display:block}
+.cmpt td:first-child{color:#7a746b;width:20%;font-size:15px}
+.cmpt tr.diff td:not(:first-child){background:rgba(179,50,42,.07)}
+.cmpt .btn.sm{margin-top:10px}
+.tog{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:16px}
+.tog input{width:46px;height:26px;min-height:0;appearance:none;-webkit-appearance:none;border-radius:999px;background:#d6cec2;position:relative;border:0;padding:0;transition:.2s}
+.tog input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.tog input:checked{background:var(--red)}.tog input:checked::after{left:23px}
+.scroll{overflow-x:auto}
+</style>
+<section class="view cmp" id="v-comparar" data-view="comparar">
+<div class="wrap sec">
+<span class="mono">Comparador</span>
+<div class="sechead" style="margin-top:10px"><h1 class="h2">¿Cuál te llevás?</h1><label class="tog"><input type="checkbox" id="onlyDiff"> Resaltar diferencias</label></div>
+<div class="scroll"><table class="cmpt" id="cmpt"></table></div>
+</div>
+</section>
+
+<!-- ============ MARCA ============ -->
+<style>
+.mhero{position:relative;min-height:calc(100svh - 100px);display:grid;align-items:end;overflow:hidden}
+.mhero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.mhero .wrap{position:relative;padding-bottom:clamp(40px,8vw,90px)}
+.mhero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,var(--bg) 0%,rgba(19,18,17,.2) 50%,rgba(19,18,17,.5));pointer-events:none}
+.mhero .wrap{z-index:2}
+.mhero h1{font-size:clamp(48px,8vw,120px);font-weight:200;letter-spacing:-.05em;max-width:12ch}
+.morph{background:var(--cream);color:var(--carb)}
+.morph .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(30px,6vw,80px);align-items:center}
+@media(max-width:860px){.morph .in{grid-template-columns:minmax(0,1fr)}}
+.morph .mono{color:#7a746b}
+.morph h2{font-size:clamp(38px,5vw,68px);font-weight:250;letter-spacing:-.04em}
+.morph p{font-size:19px;color:#4A4743;max-width:44ch}
+.mstage{background:#fff;border-radius:24px;padding:clamp(20px,4vw,50px);box-shadow:0 30px 80px -40px rgba(28,27,25,.4)}
+.mstage svg{width:100%;height:auto;overflow:visible}
+.mstage input[type=range]{-webkit-appearance:none;appearance:none;height:4px;min-height:0;padding:0;border:0;border-radius:4px;background:#e2dbd0;margin-top:26px}
+.mstage input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--red);border:4px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.mstage input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--red);border:4px solid #fff}
+.mstage .ends{display:flex;justify-content:space-between;font-size:14px;color:#7a746b;margin-top:10px}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:800px){.vals{grid-template-columns:minmax(0,1fr)}}
+.vals div{border-top:1px solid var(--line);padding-top:20px}
+.vals h3{font-size:30px;font-weight:300;margin-bottom:10px}
+.vals p{color:var(--mute);margin:0}
+.pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+@media(max-width:700px){.pal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pal button{min-height:170px;border:0;padding:16px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;font-size:15px}
+.pal button small{font-family:var(--mono);font-size:12px;opacity:.75}
+.big-line{border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.big-line img{width:100%}
+</style>
+<section class="view" id="v-marca" data-view="marca">
+<div class="mhero"><video src="a/v/linea.mp4" poster="a/v/linea_poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Película de la línea onda"></video><div class="wrap"><span class="mono">La marca</span><h1 style="margin-top:12px">Todo empieza en una <b style="font-weight:850;color:var(--red2)">o</b>.</h1></div></div>
+<section class="sec morph"><div class="wrap in">
+<div><span class="mono">El trazo</span><h2 style="margin-top:12px">Partila al medio. Corré una mitad. Ahí está la onda.</h2><p style="margin-top:18px">La identidad de onda sale de la primera letra de su nombre. La cresta queda en hueso; el valle, en rojo señal. Es un solo trazo, del mismo grosor que el wordmark. Probalo vos: mové el control.</p></div>
+<div class="mstage">
+<svg viewBox="-60 -60 260 120" aria-label="La letra o se separa en dos mitades y forma la onda del logo"><path d="M-46 0 A46 46 0 0 1 46 0" stroke="#1C1B19" stroke-width="8" fill="none"/><path id="valley" d="M-46 0 A46 46 0 0 0 46 0" stroke="#B3322A" stroke-width="8" fill="none"/><g id="ghost" opacity=".25"><circle cx="0" cy="0" r="46" stroke="#B3322A" stroke-width="1" stroke-dasharray="3 4" fill="none"/></g></svg>
+<label class="sr" for="mr">Separar la o</label><input type="range" id="mr" min="0" max="1000" value="0">
+<div class="ends"><span>o</span><span>onda</span></div>
+</div>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="sechead"><div><span class="mono">Lo que nos mueve</span><h2 class="h2" style="margin-top:10px">Menos ruido. Más sonido.</h2></div></div>
+<div class="vals">
+<div><h3>Hecho para durar</h3><p>Acero, cuero y malla tejida. Piezas que se cambian, repuestos a la venta y dos años de garantía en todo.</p></div>
+<div><h3>Una sola línea</h3><p>Tres productos, ni uno más de los que hacen falta. Cada uno resuelve una forma de escuchar.</p></div>
+<div><h3>Diseño que se ve</h3><p>La onda está en cada objeto: impresa en el estuche, encendida en la copa, tejida en el parlante.</p></div>
+</div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap">
+<div class="sechead"><div><span class="mono">Paleta</span><h2 class="h2" style="margin-top:10px;font-size:clamp(30px,4vw,48px)">Cinco colores, ni uno más.</h2></div><p class="lead">Tocá un color para copiar su código.</p></div>
+<div class="pal" id="pal"></div>
+<div class="big-line" style="margin-top:40px"><img src="a/i/linea.jpg" alt="Los tres productos onda juntos: parlante ola, headset pro y auriculares uno" loading="lazy"></div>
+</div></section>
+</section>
+
+<!-- ============ PRÓXIMAMENTE ============ -->
+<style>
+.road{display:grid;gap:0;border-top:1px solid var(--line)}
+.road div{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);align-items:center}
+@media(max-width:640px){.road div{grid-template-columns:minmax(0,1fr)}}
+.road b{font-weight:400;font-size:22px}
+.road span{color:var(--mute)}
+.pill{font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.pill.r{border-color:var(--red);color:var(--red2)}
+</style>
+<section class="view" id="v-proximamente" data-view="proximamente">
+<div class="wrap sec">
+<div class="soon" style="min-height:560px">
+<div><span class="mono">Próximamente</span><h1 class="h2" style="margin-top:12px;font-size:clamp(48px,7vw,96px)">onda <b style="font-weight:850;color:var(--red2)">eco</b>.</h1><p class="lead" style="margin-top:14px">Un parlante para casa, con Wi-Fi y sonido que llena el ambiente. Lanzamiento el 15 de marzo de 2027.</p>
+<div class="count" data-count></div>
+<form class="nf" data-notify><label class="sr" for="nf2">Tu email</label><input id="nf2" type="email" placeholder="tu@email.com" required><button class="btn red">Avisame</button></form><p class="err" data-msg></p></div>
+<div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><svg><use href="#iso"/></svg></div>
+</div>
+<div class="sechead" style="margin-top:80px"><div><span class="mono">En el horizonte</span><h2 class="h2" style="margin-top:10px;font-size:clamp(30px,4vw,48px)">Lo que viene en la línea.</h2></div></div>
+<div class="road">
+<div><span class="mono">Marzo 2027</span><b>onda eco</b><span class="pill r">Lanzamiento</span></div>
+<div><span class="mono">Abril 2027</span><b>onda uno en hueso</b><span class="pill">Nuevo color</span></div>
+<div><span class="mono">Mayo 2027</span><b>onda pro, edición señal</b><span class="pill">Edición limitada</span></div>
+<div><span class="mono">Mediados 2027</span><b>App onda: ecualizador y actualizaciones</b><span class="pill">Software</span></div>
+</div>
+</div>
+</section>
+
+<!-- ============ SOPORTE ============ -->
+<style>
+.sup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,80px)}
+@media(max-width:880px){.sup{grid-template-columns:minmax(0,1fr)}}
+.cform{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,34px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+.contact{display:grid;gap:14px;margin:26px 0}
+.contact div{display:flex;gap:12px;align-items:center;color:#d8d3cb}
+.contact svg{color:var(--red2)}
+.ok{display:none;text-align:center;padding:40px 10px}
+.ok.on{display:block}
+.ok svg{width:56px;height:56px;color:var(--red2);margin:0 auto 14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;font-size:15px}
+.chips button.on{background:var(--ink);color:var(--carb);border-color:var(--ink)}
+</style>
+<section class="view" id="v-soporte" data-view="soporte">
+<div class="wrap sec">
+<span class="mono">Soporte</span>
+<h1 class="h2" style="margin-top:10px">¿En qué te ayudamos?</h1>
+<div class="sup" style="margin-top:40px">
+<div>
+<div class="chips" id="faqChips"></div>
+<div class="faq" id="faqList"></div>
+<div class="contact">
+<div><svg class="ico"><use href="#i-mail"/></svg> hola@onda.audio</div>
+<div><svg class="ico"><use href="#i-pin"/></svg> Showroom: Gorriti 4800, Palermo, CABA · lunes a sábado de 11 a 20</div>
+<div><svg class="ico"><use href="#i-shield"/></svg> Garantía oficial de 2 años en toda la línea</div>
+</div>
+<p class="mono" style="font-size:11px">Datos de contacto de ejemplo</p>
+</div>
+<div class="cform">
+<form id="cform" novalidate>
+<h2 style="font-size:30px;font-weight:300;margin-bottom:20px">Escribinos</h2>
+<div class="two"><div class="field"><label for="cn">Nombre</label><input id="cn" autocomplete="name" required></div><div class="field"><label for="ce">Email</label><input id="ce" type="email" autocomplete="email" required></div></div>
+<div class="two"><div class="field"><label for="cm">Motivo</label><select id="cm"><option>Consulta de compra</option><option>Estado de mi pedido</option><option>Garantía o reparación</option><option>Cambio o devolución</option><option>Prensa y colaboraciones</option><option>Otro</option></select></div><div class="field"><label for="cp">Producto</label><select id="cp"><option>Ninguno en particular</option><option>onda uno</option><option>onda pro</option><option>onda ola</option></select></div></div>
+<div class="field"><label for="cx">Mensaje</label><textarea id="cx" required placeholder="Contanos qué necesitás"></textarea></div>
+<p class="err" id="cerr"></p>
+<button class="btn red" style="width:100%">Enviar mensaje</button>
+<p style="font-size:14px;color:var(--mute);margin:12px 0 0;text-align:center">Respondemos en menos de 24 h hábiles.</p>
+</form>
+<div class="ok" id="cok"><svg class="ico"><use href="#i-check"/></svg><h2 style="font-size:30px;font-weight:300">¡Recibimos tu mensaje!</h2><p style="color:var(--mute)">Esta tienda es una demostración: el mensaje queda guardado solo en este navegador. En la tienda real, te respondemos por email.</p><button class="btn ghost sm" id="cagain">Escribir otro</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ CUENTA ============ -->
+<style>
+.acct{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px}
+@media(max-width:820px){.acct{grid-template-columns:minmax(0,1fr)}}
+.acct nav{display:flex;flex-direction:column;gap:4px}
+@media(max-width:820px){.acct nav{flex-direction:row;overflow-x:auto}}
+.acct nav button{text-align:left;min-height:46px;padding:0 16px;border-radius:12px;border:0;background:none;color:var(--mute);white-space:nowrap}
+.acct nav button.on{background:var(--bg2);color:var(--ink)}
+.order{border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.order .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.order .its{display:flex;gap:10px;flex-wrap:wrap}
+.order .its img{width:56px;height:56px;object-fit:contain;background:var(--bg2);border-radius:10px}
+.steps{display:flex;gap:4px;margin-top:14px}
+.steps i{flex:1;height:4px;border-radius:2px;background:var(--line)}.steps i.on{background:var(--red)}
+.empty{border:1px dashed var(--line);border-radius:18px;padding:40px;text-align:center;color:var(--mute)}
+</style>
+<section class="view" id="v-cuenta" data-view="cuenta"><div class="wrap sec" id="acctWrap"></div></section>
+
+<!-- ============ CHECKOUT ============ -->
+<style>
+.co{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:start}
+@media(max-width:900px){.co{grid-template-columns:minmax(0,1fr)}}
+.costeps{display:flex;gap:8px;margin:20px 0 30px;flex-wrap:wrap}
+.costeps span{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:15px}
+.costeps span i{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px}
+.costeps span.on{color:var(--ink)}.costeps span.on i{background:var(--ink);color:var(--carb);border-color:var(--ink)}
+.costeps span.done i{background:var(--red);border-color:var(--red);color:#fff}
+.costeps b{width:30px;height:1px;background:var(--line);align-self:center}
+.radio{display:grid;gap:10px}
+.radio label{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;color:var(--ink);font-size:16px;margin:0}
+.radio label:has(input:checked){border-color:var(--ink);background:var(--bg2)}
+.radio input{width:20px;height:20px;min-height:0;accent-color:var(--red);flex:none}
+.radio small{display:block;color:var(--mute);font-size:14px}
+.radio .r{margin-left:auto;white-space:nowrap}
+.sum{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:24px;position:sticky;top:90px}
+.sum .li{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sum .li img{width:60px;height:60px;object-fit:contain;background:var(--bg);border-radius:10px}
+.sum .li small{color:var(--mute);display:block}
+.tot{display:grid;gap:8px;margin-top:16px}
+.tot div{display:flex;justify-content:space-between;color:var(--mute)}
+.tot .g{color:var(--ink);font-size:22px;padding-top:10px;border-top:1px solid var(--line)}
+.demo{font-size:14px;color:var(--mute);border-left:2px solid var(--red);padding-left:12px;margin:18px 0}
+</style>
+<section class="view" id="v-checkout" data-view="checkout"><div class="wrap sec" id="coWrap" style="padding-top:40px"></div></section>
+</main>
+
+<!-- pie -->
+<style>
+footer{border-top:1px solid var(--line);padding:70px 0 30px;background:var(--bg)}
+.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:30px}
+@media(max-width:860px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}}
+footer h4{font-weight:500;margin:0 0 14px;font-size:16px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+footer ul a{text-decoration:none;color:var(--mute)}footer ul a:hover{color:var(--ink)}
+.bigwm{width:100%;height:auto;aspect-ratio:459/190;color:#2a2825;margin:60px 0 10px}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--dim)}
+.legal a{color:var(--mute)}
+</style>
+<footer>
+<div class="wrap">
+<div class="fg">
+<div><a class="logo" href="#inicio"><svg class="i"><use href="#iso"/></svg><svg class="w"><use href="#wm"/></svg></a><p style="color:var(--mute);max-width:34ch;margin:16px 0 20px">Recibí lanzamientos, preventas y nada de spam.</p>
+<form class="nf" data-notify data-kind="news"><label class="sr" for="nf3">Tu email</label><input id="nf3" type="email" placeholder="tu@email.com" required><button class="btn sm">Suscribirme</button></form><p class="err" data-msg></p></div>
+<div><h4>Productos</h4><ul><li><a href="#uno">onda uno</a></li><li><a href="#pro">onda pro</a></li><li><a href="#ola">onda ola</a></li><li><a href="#comparar">Comparar</a></li><li><a href="#proximamente">Próximamente</a></li></ul></div>
+<div><h4>Ayuda</h4><ul><li><a href="#soporte">Envíos</a></li><li><a href="#soporte">Cambios y devoluciones</a></li><li><a href="#soporte">Garantía</a></li><li><a href="#soporte">Contacto</a></li><li><a href="#cuenta">Mi cuenta</a></li></ul></div>
+<div><h4>onda</h4><ul><li><a href="#marca">La marca</a></li><li><a href="https://www.behance.net/juanmanuelmovio" target="_blank" rel="noopener">Behance</a></li><li><a href="#soporte">Prensa</a></li></ul></div>
+</div>
+<svg class="bigwm" aria-hidden="true"><use href="#wm"/></svg>
+<div class="legal"><span>onda es una marca ficticia: proyecto de portfolio de Juan Manuel Movio. Precios, specs y stock son de ejemplo; no se procesan pagos.</span><span>© 2027 onda · sonido que se expande.</span></div>
+</div>
+</footer>
+
+<!-- capas: carrito, buscador, login, lightbox, toast -->
+<style>
+.ov{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:.3s}
+.ov.on{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(440px,100%);background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .45s cubic-bezier(.6,0,.2,1)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:24px;font-weight:300}
+.db{flex:1;overflow:auto;padding:6px 20px}
+.df{border-top:1px solid var(--line);padding:18px 20px;display:grid;gap:10px}
+.ci{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ci img{width:76px;height:76px;object-fit:contain;background:var(--bg2);border-radius:12px}
+.ci .t{display:flex;justify-content:space-between;gap:8px}
+.ci small{color:var(--mute)}
+.ci .a{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.ci .qty{height:40px}.ci .qty button{height:38px;width:38px}
+.lnk{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:14px;padding:6px 0;min-height:32px}
+.fs{font-size:14px;color:var(--mute)}
+.fs .b{height:4px;border-radius:2px;background:var(--line);margin-top:8px;overflow:hidden}.fs .b i{display:block;height:100%;background:var(--red);transition:width .5s}
+.code{display:flex;gap:8px}.code input{min-height:44px}
+.row2{display:flex;justify-content:space-between}
+.modal{position:fixed;z-index:90;left:50%;top:50%;width:min(460px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:28px;transform:translate(-50%,-46%);opacity:0;visibility:hidden;transition:.3s}
+.modal.on{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
+.modal .x{position:absolute;top:12px;right:12px}
+.mtabs{display:flex;gap:6px;background:var(--bg2);border-radius:999px;padding:4px;margin:16px 0 22px}
+.mtabs button{flex:1;min-height:42px;border:0;border-radius:999px;background:none;color:var(--mute)}
+.mtabs button.on{background:var(--ink);color:var(--carb)}
+.srch{position:fixed;z-index:90;inset:0 0 auto 0;background:var(--bg);border-bottom:1px solid var(--line);padding:22px 0 30px;transform:translateY(-105%);transition:transform .4s cubic-bezier(.6,0,.2,1)}
+.srch.on{transform:none}
+.srch .bar{display:flex;gap:12px;align-items:center}
+.srch input{font-size:24px;min-height:60px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:0}
+.srch input:focus{border-color:var(--ink)}
+.sres{margin-top:16px;display:grid;gap:4px;max-height:60vh;overflow:auto}
+.sres a{display:flex;gap:14px;align-items:center;padding:10px;border-radius:12px;text-decoration:none}
+.sres a:hover,.sres a:focus{background:var(--bg2)}
+.sres img{width:52px;height:52px;object-fit:contain;background:var(--bg2);border-radius:10px}
+.sres small{color:var(--mute);display:block}
+.sres .k{width:52px;height:52px;border-radius:10px;background:var(--bg2);display:grid;place-items:center;color:var(--mute)}
+.lb{position:fixed;inset:0;z-index:95;background:rgba(10,10,9,.96);display:none;place-items:center}
+.lb.on{display:grid}
+.lb img{max-width:92vw;max-height:86vh;object-fit:contain}
+.lb .x{position:absolute;top:16px;right:16px}
+.lb .pv,.lb .nx{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(19,18,17,.7);color:var(--ink);display:grid;place-items:center}
+.lb .pv{left:16px}.lb .nx{right:16px}
+.toast{position:fixed;z-index:99;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:var(--ink);color:var(--carb);padding:14px 20px;border-radius:14px;display:flex;gap:14px;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.4);transition:transform .45s cubic-bezier(.3,1.4,.5,1);max-width:calc(100% - 24px)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.toast img{width:44px;height:44px;object-fit:contain;background:var(--carb);border-radius:8px}
+.toast button{background:none;border:0;color:var(--red);font-weight:600;text-decoration:underline;white-space:nowrap}
+.fly{position:fixed;z-index:98;width:70px;height:70px;border-radius:50%;object-fit:contain;background:var(--bg2);pointer-events:none;transition:transform .8s cubic-bezier(.5,-.3,.6,1),opacity .8s}
+</style>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="cart" aria-label="Carrito" aria-hidden="true">
+<div class="dh"><h2>Tu carrito</h2><button class="tbtn" data-close aria-label="Cerrar carrito"><svg class="ico"><use href="#i-x"/></svg></button></div>
+<div class="db" id="cartBody"></div>
+<div class="df" id="cartFoot"></div>
+</aside>
+<div class="srch" id="srch" role="dialog" aria-label="Buscar" aria-hidden="true"><div class="wrap"><div class="bar"><svg class="ico"><use href="#i-search"/></svg><label class="sr" for="sq">Buscar en onda</label><input id="sq" placeholder="Buscá productos, accesorios o ayuda" autocomplete="off"><button class="tbtn" data-close aria-label="Cerrar buscador"><svg class="ico"><use href="#i-x"/></svg></button></div><div class="sres" id="sres"></div></div></div>
+<div class="modal" id="login" role="dialog" aria-modal="true" aria-labelledby="lgt" aria-hidden="true">
+<button class="tbtn x" data-close aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
+<svg style="width:58px;height:32px"><use href="#iso"/></svg>
+<h2 id="lgt" style="font-size:30px;font-weight:300;margin-top:12px">Tu cuenta onda</h2>
+<div class="mtabs"><button class="on" data-lt="in">Ingresar</button><button data-lt="up">Crear cuenta</button></div>
+<form id="lform" novalidate>
+<div class="field" id="lnf" hidden><label for="ln">Nombre</label><input id="ln" autocomplete="given-name"></div>
+<div class="field"><label for="le">Email</label><input id="le" type="email" autocomplete="email" required></div>
+<div class="field"><label for="lp">Contraseña</label><input id="lp" type="password" autocomplete="current-password" required minlength="6"></div>
+<p class="err" id="lerr"></p>
+<button class="btn" style="width:100%" id="lsub">Ingresar</button>
+<p style="font-size:13.5px;color:var(--mute);text-align:center;margin:14px 0 0">Demostración: la cuenta queda guardada solo en este navegador.</p>
+</form>
+</div>
+<div class="lb" id="lb" role="dialog" aria-label="Imagen ampliada" aria-hidden="true"><img alt=""><button class="tbtn x" data-close aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button><button class="pv" aria-label="Anterior"><svg class="ico"><use href="#i-left"/></svg></button><button class="nx" aria-label="Siguiente"><svg class="ico"><use href="#i-right"/></svg></button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* ---------- datos ---------- */
+const P={
+uno:{id:'uno',name:'onda uno',kind:'Auriculares in-ear inalámbricos',tag:'escuchá.',price:189990,old:219990,card:'a/i/uno_pack.webp',
+ colors:[{n:'Carbón',c:'#2b2a28',ok:1},{n:'Hueso',c:'#EEEBE4',ok:0}],
+ imgs:['a/i/uno_pack.webp','a/i/r_u_16_6.jpg','a/i/r_u_1_0.jpg','a/su/20.jpg','a/su/36.jpg'],video:'a/v/uno.mp4',poster:'a/v/uno_poster.jpg',
+ hl:['Cancelación activa de ruido híbrida con modo ambiente','40 horas de batería con el estuche','Bluetooth 5.4 multipunto: celu y compu a la vez','Resistentes al sudor y la lluvia (IPX5)'],
+ desc:'Los onda uno son auriculares in-ear para todo el día. Un driver de 11 mm entrega graves con cuerpo y agudos limpios, y la cancelación híbrida usa seis micrófonos para apagar el ruido de la calle. El estuche de aluminio lleva la onda impresa en la tapa y se carga por cable o sin cable.',
+ spec:[['Tipo','In-ear, true wireless'],['Driver','Dinámico de 11 mm'],['Respuesta','20 Hz – 20 kHz'],['Cancelación','ANC híbrida con modo ambiente'],['Batería','8 h + 32 h con el estuche (40 h)'],['Carga','USB-C y Qi inalámbrica · 10 min = 2 h'],['Conexión','Bluetooth 5.4 multipunto · AAC, SBC'],['Micrófonos','3 por auricular, con reducción de viento'],['Resistencia','IPX5'],['Peso','4,9 g cada auricular · 46 g el estuche'],['Controles','Táctiles, configurables']],
+ box:['Auriculares onda uno','Estuche de carga','Puntas de silicona S, M y L','Cable USB-C','Guía rápida'],
+ feats:[['escuchá.','Driver de 11 mm afinado para que los graves peguen sin tapar las voces.','a/i/r_u_1_0.jpg'],['sin <em>cables.</em>','Bluetooth 5.4 multipunto: pasás del celu a la compu sin volver a emparejar.','a/i/r_u_16_6.jpg']],
+ faq:[['¿Sirven para correr?','Sí. Tienen certificación IPX5 contra sudor y lluvia, y vienen con tres tamaños de puntas para que no se muevan.'],['¿Puedo usar un solo auricular?','Sí, cualquiera de los dos funciona solo, con micrófono y controles.']],
+ cmp:{Tipo:'In-ear',Driver:'11 mm',Cancelación:'Activa híbrida',Batería:'40 h (con estuche)',Conexión:'Bluetooth 5.4',Micrófono:'Integrado (6)',Resistencia:'IPX5',Peso:'4,9 g c/u',Ideal:'Calle y día a día'}},
+pro:{id:'pro',name:'onda pro',kind:'Headset inalámbrico',tag:'el mundo, en pausa.',price:329990,card:'a/i/pro2_hero.webp',
+ colors:[{n:'Carbón',c:'#2b2a28',ok:1},{n:'Señal',c:'#B3322A',ok:0}],
+ imgs:['a/i/pro2_hero.webp','a/i/pro_penumbra.jpg','a/i/pro2_frente.webp','a/i/pro2_perfil.webp','a/i/pro2_trasera.webp','a/i/pro2_det_led.jpg','a/i/pro2_det_vincha.jpg','a/i/pro2_det_usb.jpg','a/i/r_p_9_3.jpg'],video:'a/v/pro.mp4',poster:'a/v/pro_poster.jpg',
+ hl:['Drivers de 50 mm con sonido espacial','2,4 GHz sin demora + Bluetooth 5.4','Micrófono boom desmontable con reducción de ruido','Hasta 60 horas de batería'],
+ desc:'El onda pro es un headset para encerrarte: almohadillas de cuero con espuma viscoelástica, vincha de acero con costura roja y un logo de luz en cada copa. Un aro LED respira con lo que escuchás. Se conecta por 2,4 GHz con su dongle USB-C para jugar sin demora, o por Bluetooth para todo lo demás.',
+ spec:[['Tipo','Circumaural cerrado'],['Drivers','50 mm, neodimio'],['Respuesta','20 Hz – 40 kHz'],['Aislamiento','Pasivo, almohadillas de cuero con memoria'],['Conexión','2,4 GHz (dongle USB-C, <20 ms) + Bluetooth 5.4'],['Micrófono','Boom desmontable, cardioide, con reducción de ruido'],['Luz','Logo LED y aro de luz que reacciona al sonido'],['Batería','Hasta 60 h sin luz · 36 h con luz'],['Carga','USB-C · 15 min = 8 h'],['Peso','318 g'],['Compatibilidad','PC, PS5, Switch, Mac y celulares']],
+ box:['Headset onda pro','Micrófono boom','Dongle USB-C 2,4 GHz','Cable USB-C a C','Guía rápida'],
+ feats:[['piel.','Cuero sobre espuma viscoelástica: sella el ruido y se olvida que está puesto.','a/i/r_p_1_6.jpg'],['a <em>solas.</em>','Un aro de luz que respira con lo que escuchás, y el logo encendido en cada copa.','a/i/r_p_4_0.jpg']],
+ faq:[['¿Funciona en PS5 y Switch?','Sí, con el dongle USB-C. En el celular y la compu también funciona por Bluetooth.'],['¿Se puede apagar la luz?','Sí. Apagada, la batería rinde hasta 60 horas.']],
+ cmp:{Tipo:'Over-ear cerrado',Driver:'50 mm',Cancelación:'Pasiva',Batería:'60 h',Conexión:'2,4 GHz + Bluetooth 5.4',Micrófono:'Boom desmontable',Resistencia:'—',Peso:'318 g',Ideal:'Jugar y trabajar'}},
+ola:{id:'ola',name:'onda ola',kind:'Parlante portátil',tag:'a pulso.',price:279990,card:'a/i/ola_card.jpg',
+ colors:[{n:'Carbón',c:'#2b2a28',ok:1}],
+ imgs:['a/i/ola_card.jpg','a/i/r_o_5_3.jpg','a/i/r_o_10_5.jpg','a/i/r_o_3_5.jpg','a/i/r_o_9_3.jpg','a/so/17.jpg'],video:'a/v/ola.mp4',poster:'a/v/ola_poster.jpg',
+ hl:['40 W con doble radiador pasivo','Sumergible: IP67 contra agua y polvo','24 horas de batería y power bank','Modo fiesta: conectá varios ola'],
+ desc:'El onda ola es un parlante para llevar a todos lados. La malla tejida deja pasar el sonido y aguanta arena, polvo y agua. En cada extremo, un radiador pasivo se mueve con cada golpe de bajo. Tiene 24 horas de batería y carga tu celular por USB-C.',
+ spec:[['Potencia','40 W (woofer 30 W + tweeter 10 W)'],['Graves','Doble radiador pasivo'],['Respuesta','55 Hz – 20 kHz'],['Batería','24 h · power bank USB-C'],['Carga','USB-C · 3,5 h'],['Resistencia','IP67, sumergible y contra polvo'],['Conexión','Bluetooth 5.4 · modo fiesta'],['Medidas','226 × 99 × 94 mm'],['Peso','960 g'],['Terminación','Malla tejida y extremos de goma']],
+ box:['Parlante onda ola','Cable USB-C','Guía rápida'],
+ feats:[['malla <em>tejida.</em>','Hilo cruzado sobre una estructura rígida: el sonido sale, el agua no entra.','a/i/r_o_3_5.jpg'],['late.','Dos radiadores pasivos que se ven moverse con cada bajo.','a/i/r_o_5_3.jpg']],
+ faq:[['¿Se puede mojar?','Sí, tiene IP67: aguanta hasta 30 minutos sumergido a un metro.'],['¿Puedo conectar dos?','Sí, con el modo fiesta conectás varios ola para que suenen juntos.']],
+ cmp:{Tipo:'Parlante portátil',Driver:'Woofer + tweeter',Cancelación:'—',Batería:'24 h',Conexión:'Bluetooth 5.4',Micrófono:'—',Resistencia:'IP67',Peso:'960 g',Ideal:'Afuera y con amigos'}}
+};
+const ACC=[
+{id:'alm',name:'Almohadillas onda pro',sub:'Cuero y espuma viscoelástica, par',price:29990,img:'a/i/pro2_det_cable.jpg',for:'pro'},
+{id:'don',name:'Dongle USB-C 2,4 GHz',sub:'Repuesto o segundo equipo',price:24990,img:'a/i/pro2_det_usb.jpg',for:'pro'},
+{id:'pun',name:'Puntas onda uno',sub:'Silicona, talles S, M y L',price:9990,img:'a/i/r_u_1_0.jpg',for:'uno'}];
+const ALL={...P};ACC.forEach(a=>ALL[a.id]={...a,card:a.img,colors:[{n:'Único',c:'#2b2a28',ok:1}]});
+const FAQ=[['Envíos','¿Cuánto tarda el envío?','En CABA y GBA llega en 24 a 72 h hábiles. Al resto del país, de 3 a 5 días hábiles. Es gratis desde $150.000.'],['Envíos','¿Puedo retirar en persona?','Sí, en el showroom de Palermo, sin costo, desde el día siguiente a la compra.'],['Pagos','¿Qué medios de pago aceptan?','Tarjetas de crédito en hasta 6 cuotas sin interés, débito, Mercado Pago y transferencia con 10% de descuento.'],['Cambios','¿Cómo devuelvo un producto?','Tenés 30 días para devolverlo sin costo. Escribinos desde el formulario y te mandamos la etiqueta de envío.'],['Garantía','¿Qué cubre la garantía?','Dos años contra fallas de fabricación en toda la línea. Las almohadillas y puntas se venden como repuesto.'],['Productos','¿Tienen app?','La app onda llega a mediados de 2027, con ecualizador y actualizaciones para los tres productos.']];
+const PAL=[['hueso','#EEEBE4','#1C1B19'],['carbón','#1C1B19','#EEEBE4'],['rojo señal','#B3322A','#fff'],['nácar','#D6D1C7','#1C1B19'],['sombra','#4A4743','#EEEBE4']];
+
+/* ---------- utilidades ---------- */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const nm=p=>{const [a,b]=p.name.split(' ');return b?`${a} <b>${b}</b>`:esc(p.name)};
+const KEY='onda.v1';
+let S={cart:[],favs:[],user:null,users:{},orders:[],notify:[],msgs:[]};
+try{const raw=localStorage.getItem(KEY);if(raw)S={...S,...JSON.parse(raw)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const icon=(id,c='ico')=>`<svg class="${c}"><use href="#${id}"/></svg>`;
+
+/* ---------- toast ---------- */
+const toastEl=$('#toast');let tT;
+function toast(html){toastEl.innerHTML=html;toastEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('on'),3600)}
+
+/* ---------- capas ---------- */
+const ov=$('#ov');let layer=null;
+function open(el){close();layer=el;el.classList.add('on');el.setAttribute('aria-hidden','false');if(el!==$('#srch'))ov.classList.add('on');document.body.style.overflow='hidden';const f=el.querySelector('input,button:not([data-close])');setTimeout(()=>f&&f.focus(),300)}
+function close(){if(!layer)return;layer.classList.remove('on');layer.setAttribute('aria-hidden','true');ov.classList.remove('on');document.body.style.overflow='';layer=null}
+ov.onclick=close;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();lbClose();$('#mnav').classList.remove('on')}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))close()});
+
+/* ---------- loader + secuencias ---------- */
+const seqs=[];
+function Seq(root){
+ const dir=root.dataset.seq,n=+root.dataset.n,fx=+(root.dataset.fx||.5),st=+(root.dataset.start||0),Z=+(root.dataset.z||1),fy=+(root.dataset.fy||.5);
+ const cv=root.querySelector('canvas'),cx=cv.getContext('2d');
+ const imgs=[];let loaded=0,cur=-1,started=false;
+ const self={root,cv,imgs,n,progress:0,loaded:()=>loaded,
+ load(cb){if(started)return;started=true;for(let i=0;i<n;i++){const im=new Image();im.decoding='async';im.onload=im.onerror=()=>{loaded++;cb&&cb(loaded/n);if(i===0||Math.abs(i-cur)<3)self.draw(true)};im.src=`a/${dir}/${String(i).padStart(2,'0')}.jpg`;imgs[i]=im}},
+ size(){const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);cur=-1;self.draw(true)},
+ draw(force){const dp=Math.min(devicePixelRatio||1,2),cw=Math.round(cv.clientWidth*dp),ch=Math.round(cv.clientHeight*dp);if(cw&&(cv.width!==cw||cv.height!==ch)){cv.width=cw;cv.height=ch;force=true}let i=st+Math.round(self.progress*(n-1-st));i=clamp(i,0,n-1);let im=imgs[i];
+  if(!im||!im.complete||!im.naturalWidth){for(let k=1;k<n;k++){const a=imgs[i-k],b=imgs[i+k];if(a&&a.complete&&a.naturalWidth){im=a;break}if(b&&b.complete&&b.naturalWidth){im=b;break}}}
+  if(!im||!im.naturalWidth||(!force&&i===cur))return;cur=i;
+  const W=cv.width,H=cv.height,port=H>W*1.1,iw=im.naturalWidth,ih=im.naturalHeight;let s,y;
+  if(Z<1&&port){s=W/iw*1.45;y=H*.36-ih*s/2}else{s=Math.max(W/iw,H/ih)*(port?1:Z);y=(H-ih*s)*(port?.42:fy)}
+  const w=iw*s,h=ih*s,x=(W-w)*fx;
+  cx.fillStyle='#131211';cx.fillRect(0,0,W,H);cx.drawImage(im,x,y,w,h);
+  if(w<W+2||h<H+2){const f=Math.min(w,h)*.12,g=(x0,y0,x1,y1)=>{const q=cx.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,'#131211');q.addColorStop(1,'rgba(19,18,17,0)');return q};
+   cx.fillStyle=g(x,0,x+f,0);cx.fillRect(x,y,f,h);cx.fillStyle=g(x+w,0,x+w-f,0);cx.fillRect(x+w-f,y,f,h);cx.fillStyle=g(0,y+h,0,y+h-f);cx.fillRect(x,y+h-f,w,f);cx.fillStyle=g(0,y,0,y+f);cx.fillRect(x,y,w,f)}}};
+ seqs.push(self);return self}
+$$('.scrub').forEach(r=>Seq(r));
+const hero=seqs[0];
+let ldDone=false;
+function ldEnd(){if(ldDone)return;ldDone=true;$('#loader').classList.add('out');onScroll()}
+hero.load(f=>{$('#ldbar').style.width=(f*100)+'%';$('#ldtxt').textContent='cargando '+Math.round(f*100)+'%';if(f>=.6)ldEnd()});
+setTimeout(ldEnd,6000);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const s=seqs.find(s=>s.root===e.target);s&&s.load()}}),{rootMargin:'150% 0px'});
+seqs.slice(1).forEach(s=>io.observe(s.root));
+addEventListener('resize',()=>seqs.forEach(s=>s.size()));
+
+/* scroll */
+const hw=$('#heroWm'),hh=$('#heroH1'),hc=$('#heroCta'),hint=$('#hint');
+let ticking=false;
+function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;
+ if(view!=='inicio')return;
+ const vh=innerHeight;
+ for(const s of seqs){const r=s.root.getBoundingClientRect();if(r.bottom<-vh||r.top>vh*2)continue;
+  const p=RM?1:clamp(-r.top/(r.height-vh),0,1);s.progress=p;s.draw();
+  const bar=s.root.querySelector('.prog i');if(bar)bar.style.height=(p*100)+'%';
+  $$('.beat',s.root).forEach(b=>{const a=+b.dataset.a,z=+b.dataset.b,w=.08;let o=Math.min(clamp((p-a)/w,0,1),clamp((z-p)/w,0,1));if(RM)o=b.classList.contains('live')?1:0;b.style.opacity=o;b.style.transform=`translateY(${(1-o)*24}px)`;b.style.visibility=o<.02?'hidden':'visible'})}
+ const hp=RM?1:hero.progress;
+ const t=clamp((hp-.3)/.35,0,1);hw.style.opacity=t;hw.style.transform=`translateY(${(1-t)*30}px)`;
+ hh.style.opacity=1;hc.style.opacity=clamp((hp-.55)/.25,0,1);hc.style.pointerEvents=hp>.55?'auto':'none';
+ hint.style.opacity=1-clamp(hp*6,0,1);
+ sbarCheck()})}
+addEventListener('scroll',onScroll,{passive:true});
+
+/* ---------- marquesina, grillas ---------- */
+const mq='<span><b>onda uno</b></span><svg><use href="#iso"/></svg><span><b>onda pro</b></span><svg><use href="#iso"/></svg><span><b>onda ola</b></span><svg><use href="#iso"/></svg><span>sonido que se expande.</span><svg><use href="#iso"/></svg>';
+$('#marq').innerHTML=mq+mq+mq+mq;
+$$('[data-price]').forEach(e=>e.textContent=fmt(P[e.dataset.price].price));
+function cardHTML(p){return `<article class="card" data-tilt><button class="fav ${S.favs.includes(p.id)?'on':''}" data-fav="${p.id}" aria-label="Guardar ${esc(p.name)} en favoritos">${icon('i-heart')}</button>${p.old?`<span class="tag">-${Math.round(100-p.price/p.old*100)}%</span>`:''}
+<a class="im" href="#${p.id}" aria-label="Ver ${esc(p.name)}"><img src="${p.card}" alt="${esc(p.name)}" loading="lazy"></a>
+<div class="bd"><h3>${nm(p)}</h3><span class="t">${esc(p.kind)}</span>
+<div class="foot"><div><div class="price">${fmt(p.price)}</div><div class="cuotas">6 cuotas de ${fmt(p.price/6)}</div></div><div class="dots" aria-label="Colores">${p.colors.map(c=>`<i style="background:${c.c}" title="${esc(c.n)}"></i>`).join('')}</div></div>
+<div class="foot" style="margin-top:12px"><a class="btn sm ghost" href="#${p.id}">Ver detalles</a><button class="btn sm" data-add="${p.id}">Agregar</button></div></div></article>`}
+$('#lineGrid').innerHTML=Object.values(P).map(cardHTML).join('');
+$('#accGrid').innerHTML=ACC.map(a=>`<article><img src="${a.img}" alt="${esc(a.name)}" loading="lazy"><div><b>${esc(a.name)}</b><small>${esc(a.sub)}</small><div class="row2" style="align-items:center;gap:8px;flex-wrap:wrap"><span>${fmt(a.price)}</span><button class="btn sm ghost" data-add="${a.id}">Agregar</button></div></div></article>`).join('');
+$('#megaGrid').innerHTML=Object.values(P).map(p=>`<a href="#${p.id}"><img src="${p.card}" alt="" loading="lazy"><b>${esc(p.name)}</b><small>${esc(p.kind)} · ${fmt(p.price)}</small></a>`).join('')+`<div class="side"><a href="#comparar">Comparar modelos →</a><a href="#proximamente">Próximamente: onda eco →</a><a href="#" data-scroll="accGrid">Accesorios →</a></div>`;
+$('#pal').innerHTML=PAL.map(([n,c,t])=>`<button style="background:${c};color:${t}" data-copy="${c}"><span>${n}</span><small>${c}</small></button>`).join('');
+
+/* tilt de tarjetas */
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('[data-tilt]');if(!c||RM||e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.transform=`perspective(900px) rotateY(${(x-.5)*7}deg) rotateX(${(.5-y)*7}deg)`});
+document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('[data-tilt]');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
+
+/* ---------- reels ---------- */
+$('#reels').innerHTML=Object.values(P).map(p=>`<div class="reel"><video src="${p.video}" poster="${p.poster}" muted loop playsinline preload="none" aria-label="Video de ${esc(p.name)}"></video><span class="lab">${esc(p.name)}</span><button class="snd" aria-label="Activar sonido de ${esc(p.name)}">${icon('i-mute')}</button><div class="bar"><i></i></div></div>`).join('');
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&view==='inicio'){v.play().catch(()=>{})}else v.pause()}),{threshold:.45});
+$$('#reels video').forEach(v=>{vio.observe(v);v.addEventListener('timeupdate',()=>{v.parentNode.querySelector('.bar i').style.width=(v.currentTime/v.duration*100)+'%'})});
+$('#reels').addEventListener('click',e=>{const b=e.target.closest('.snd');if(!b)return;const v=b.parentNode.querySelector('video');const on=v.muted;$$('#reels video').forEach(o=>{o.muted=true;o.parentNode.querySelector('.snd').innerHTML=icon('i-mute')});if(on){v.muted=false;v.currentTime=0;v.play().catch(()=>{});b.innerHTML=icon('i-sound')}});
+
+/* ---------- quiz + onda interactiva ---------- */
+const Q=[['¿Dónde escuchás más música?',[['En la calle, el colectivo o el subte',{uno:2}],['Frente a la compu o jugando',{pro:2}],['Con amigos, afuera o en casa',{ola:2}]]],
+['¿Qué querés sentir?',[['Que el mundo se apague',{uno:1,pro:1}],['Graves que se sientan en el pecho',{ola:2}],['Hablar y que me escuchen claro',{pro:2}]]],
+['¿Cuánto te movés en un día?',[['Todo el día de acá para allá',{uno:2}],['Me quedo en un lugar',{pro:2}],['Lo llevo en la mochila a todos lados',{ola:1,uno:1}]]]];
+let qi=0,qs={uno:0,pro:0,ola:0};
+function quiz(){const b=$('#qbox');const dots=`<div class="qdots">${Q.map((_,i)=>`<i class="${i<=qi?'on':''}"></i>`).join('')}</div>`;
+ if(qi<Q.length){b.innerHTML=dots+`<div class="qstep">Pregunta ${qi+1} de ${Q.length}</div><h3>${Q[qi][0]}</h3><div class="qopts">${Q[qi][1].map((o,i)=>`<button data-q="${i}">${o[0]}${icon('i-arrow')}</button>`).join('')}</div>`;return}
+ const win=Object.entries(qs).sort((a,b)=>b[1]-a[1])[0][0],p=P[win];
+ b.innerHTML=`<div class="qstep">Tu onda es</div><div class="qres"><img src="${p.card}" alt="${esc(p.name)}"><div><h3 style="margin:0 0 6px">${nm(p)}</h3><p style="margin:0;color:#4A4743">${esc(p.hl[0])}. ${esc(p.hl[1])}.</p><div class="row"><a class="btn red sm" href="#${p.id}">Ver ${esc(p.name)}</a><button class="btn ghost sm" id="qre">Hacerlo de nuevo</button></div></div></div>`}
+$('#qbox').addEventListener('click',e=>{const o=e.target.closest('[data-q]');if(o){Object.entries(Q[qi][1][+o.dataset.q][1]).forEach(([k,v])=>qs[k]+=v);qi++;quiz();return}if(e.target.id==='qre'){qi=0;qs={uno:0,pro:0,ola:0};quiz()}});
+quiz();
+{const cv=$('#quizWave'),cx=cv.getContext('2d'),box=$('#quiz');let mx=.5,my=.5,amp=0,ta=0,t=0,run=false;
+ box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height;ta=1});
+ box.addEventListener('pointerleave',()=>ta=0);
+ function fr(){if(!run)return;const d=Math.min(devicePixelRatio||1,2),W=Math.round(box.clientWidth*d),H=Math.round(box.clientHeight*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}cx.clearRect(0,0,W,H);amp+=(ta-amp)*.05;t+=RM?0:.012;
+  for(let k=0;k<3;k++){cx.beginPath();const base=H*(.86+k*.045),A=H*(.03+amp*.07*(1-k*.25)),L=W/(1.4+mx*1.6);
+   for(let x=0;x<=W;x+=4){const fall=Math.exp(-((x/W-mx)**2)*6);const y=base+Math.sin(x/L*Math.PI*2-t*(2+k)+k)*A*(.4+fall)*(1+(my-.5)*.6);x?cx.lineTo(x,y):cx.moveTo(x,y)}
+   cx.strokeStyle=k?`rgba(28,27,25,${.12-k*.03})`:'rgba(179,50,42,.55)';cx.lineWidth=(k?1.5:3)*d;cx.stroke()}
+  requestAnimationFrame(fr)}
+ new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run)fr()}).observe(box)}
+
+/* ---------- cuenta regresiva + avisos ---------- */
+const LAUNCH=new Date(2027,2,15,0,0,0);
+function count(){const d=Math.max(0,LAUNCH-new Date()),u=[[Math.floor(d/864e5),'días'],[Math.floor(d/36e5)%24,'horas'],[Math.floor(d/6e4)%60,'min'],[Math.floor(d/1e3)%60,'seg']];$$('[data-count]').forEach(c=>c.innerHTML=u.map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join(''))}
+count();setInterval(count,1000);
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-notify]');if(!f)return;e.preventDefault();const i=f.querySelector('input'),m=f.nextElementSibling;
+ if(!i.checkValidity()){m.textContent='Revisá el email.';return}
+ S.notify.push({email:i.value,kind:f.dataset.kind||'eco',at:Date.now()});save();m.style.color='var(--mute)';
+ m.textContent=f.dataset.kind==='news'?'¡Listo! Ya estás en la lista.':'¡Listo! Te avisamos antes que a nadie.';i.value=''});
+
+/* ---------- favoritos ---------- */
+function favUI(){const c=$('#favCount');c.textContent=S.favs.length;c.classList.toggle('on',S.favs.length>0);$$('[data-fav]').forEach(b=>b.classList.toggle('on',S.favs.includes(b.dataset.fav)))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b)return;e.preventDefault();const id=b.dataset.fav,i=S.favs.indexOf(id);if(i>-1)S.favs.splice(i,1);else{S.favs.push(id);toast(`${icon('i-heart')} Guardado en favoritos`)}save();favUI()});
+$('#favBtn').onclick=()=>{location.hash='cuenta';acctTab='favs';renderAcct()};
+
+/* ---------- carrito ---------- */
+const CODES={ONDA10:.10,BEHANCE:.15};
+const sub=()=>S.cart.reduce((s,l)=>s+ALL[l.id].price*l.qty,0);
+const disc=()=>S.code&&CODES[S.code]?Math.round(sub()*CODES[S.code]):0;
+const FREE=150000;
+function cartUI(bump){const n=S.cart.reduce((s,l)=>s+l.qty,0),c=$('#cartCount');c.textContent=n;c.classList.toggle('on',n>0);if(bump){c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
+ const body=$('#cartBody'),foot=$('#cartFoot');
+ if(!S.cart.length){body.innerHTML=`<div class="empty" style="margin-top:20px">Tu carrito está vacío.<br><br><a class="btn sm" href="#inicio" data-close>Ver la línea</a></div>`;foot.innerHTML='';return}
+ body.innerHTML=S.cart.map((l,i)=>{const p=ALL[l.id];return `<div class="ci"><img src="${p.card}" alt=""><div><div class="t"><b style="font-weight:500">${esc(p.name)}</b><span>${fmt(p.price*l.qty)}</span></div><small>${esc(l.color)}</small><div class="a"><div class="qty"><button data-q="${i}" data-d="-1" aria-label="Restar uno">${icon('i-minus')}</button><span>${l.qty}</span><button data-q="${i}" data-d="1" aria-label="Sumar uno">${icon('i-plus')}</button></div><button class="lnk" data-rm="${i}">Quitar</button></div></div></div>`}).join('');
+ const s=sub(),left=FREE-s;
+ foot.innerHTML=`<div class="fs">${left>0?`Te faltan <b style="color:var(--ink)">${fmt(left)}</b> para el envío gratis`:'¡Tenés envío gratis!'}<div class="b"><i style="width:${clamp(s/FREE*100,0,100)}%"></i></div></div>
+ <form class="code" id="codeF"><label class="sr" for="cc">Código de descuento</label><input id="cc" placeholder="Código de descuento" value="${esc(S.code||'')}" autocomplete="off"><button class="btn sm ghost">Aplicar</button></form>${S.code&&!CODES[S.code]?'<p class="err" style="margin:0">Ese código no existe.</p>':''}
+ <div class="row2"><span style="color:var(--mute)">Subtotal</span><span>${fmt(s)}</span></div>${disc()?`<div class="row2"><span style="color:var(--mute)">Descuento ${esc(S.code)}</span><span style="color:var(--red2)">-${fmt(disc())}</span></div>`:''}
+ <div class="row2" style="font-size:20px"><span>Total</span><span>${fmt(s-disc())}</span></div><span class="fs">o 6 cuotas sin interés de ${fmt((s-disc())/6)}</span>
+ <a class="btn red" href="#checkout" id="goCo">Finalizar compra</a><button class="lnk" data-close style="justify-self:center">Seguir comprando</button><p class="fs" style="margin:0;text-align:center">Probá el código <b>ONDA10</b></p>`;
+ $('#goCo').onclick=close}
+function add(id,color,qty=1,from){const p=ALL[id];color=color||p.colors.find(c=>c.ok).n;const l=S.cart.find(l=>l.id===id&&l.color===color);if(l)l.qty=Math.min(9,l.qty+qty);else S.cart.push({id,color,qty});save();cartUI(true);
+ if(from&&!RM){const r=from.getBoundingClientRect(),t=$('#cartBtn').getBoundingClientRect(),f=document.createElement('img');f.src=p.card;f.className='fly';f.style.left=r.left+r.width/2-35+'px';f.style.top=r.top+r.height/2-35+'px';document.body.appendChild(f);requestAnimationFrame(()=>{f.style.transform=`translate(${t.left-r.left-r.width/2+57}px,${t.top-r.top-r.height/2+57}px) scale(.2)`;f.style.opacity='.3'});setTimeout(()=>f.remove(),850)}
+ toast(`<img src="${p.card}" alt=""><span>${esc(p.name)} se sumó al carrito</span><button id="tview">Ver carrito</button>`);$('#tview').onclick=()=>{toastEl.classList.remove('on');open($('#cart'))}}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){e.preventDefault();add(a.dataset.add,null,1,a);return}
+ const q=e.target.closest('[data-q][data-d]');if(q){const l=S.cart[+q.dataset.q];l.qty=clamp(l.qty+ +q.dataset.d,0,9);if(!l.qty)S.cart.splice(+q.dataset.q,1);save();cartUI();return}
+ const r=e.target.closest('[data-rm]');if(r){S.cart.splice(+r.dataset.rm,1);save();cartUI();return}
+ const sc=e.target.closest('[data-scroll]');if(sc){e.preventDefault();const go=()=>document.getElementById(sc.dataset.scroll).scrollIntoView({behavior:RM?'auto':'smooth'});close();$('#mega').classList.remove('on');if(view!=='inicio'){location.hash='inicio';setTimeout(go,80)}else go();return}
+ const cp=e.target.closest('[data-copy]');if(cp){navigator.clipboard&&navigator.clipboard.writeText(cp.dataset.copy).then(()=>toast(`Copiado: ${esc(cp.dataset.copy)}`),()=>toast(esc(cp.dataset.copy)))}});
+document.addEventListener('submit',e=>{if(e.target.id!=='codeF')return;e.preventDefault();S.code=$('#cc').value.trim().toUpperCase();save();cartUI();if(CODES[S.code])toast(`Código ${esc(S.code)} aplicado`)});
+$('#cartBtn').onclick=()=>{cartUI();open($('#cart'))};
+
+/* ---------- buscador ---------- */
+const IDX=[...Object.values(P).map(p=>({h:'#'+p.id,t:p.name,s:p.kind+' · '+fmt(p.price),img:p.card,k:(p.name+' '+p.kind+' '+p.hl.join(' ')).toLowerCase()})),...ACC.map(a=>({h:'#'+a.for,t:a.name,s:'Accesorio · '+fmt(a.price),img:a.img,k:(a.name+' '+a.sub+' accesorio repuesto').toLowerCase()})),
+ {h:'#comparar',t:'Comparar modelos',s:'Specs lado a lado',k:'comparar comparador specs diferencias'},{h:'#proximamente',t:'onda eco',s:'Próximamente',k:'eco proximamente lanzamiento nuevo casa wifi'},{h:'#marca',t:'La marca',s:'De la o a la onda',k:'marca historia logo identidad colores'},
+ ...FAQ.map(f=>({h:'#soporte',t:f[1],s:'Ayuda · '+f[0],k:(f[1]+' '+f[2]+' '+f[0]).toLowerCase()}))];
+function srch(){const q=$('#sq').value.trim().toLowerCase(),r=q?IDX.filter(i=>q.split(/\s+/).every(w=>i.k.includes(w)||i.t.toLowerCase().includes(w))):IDX.slice(0,4);
+ $('#sres').innerHTML=r.length?r.map(i=>`<a href="${i.h}">${i.img?`<img src="${i.img}" alt="">`:`<span class="k">${icon('i-search')}</span>`}<span><b style="font-weight:500">${esc(i.t)}</b><small>${esc(i.s)}</small></span></a>`).join(''):`<p style="color:var(--mute)">No encontramos nada con “${esc(q)}”.</p>`}
+$('#searchBtn').onclick=()=>{srch();open($('#srch'))};$('#sq').oninput=srch;$('#sres').onclick=e=>{if(e.target.closest('a'))close()};
+
+/* ---------- login ---------- */
+let lmode='in';
+async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('onda:'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return 'x'+h}}
+function lsetup(m){lmode=m;$$('[data-lt]').forEach(b=>b.classList.toggle('on',b.dataset.lt===m));$('#lnf').hidden=m!=='up';$('#lsub').textContent=m==='up'?'Crear cuenta':'Ingresar';$('#lp').autocomplete=m==='up'?'new-password':'current-password';$('#lerr').textContent=''}
+$$('[data-lt]').forEach(b=>b.onclick=()=>lsetup(b.dataset.lt));
+$('#lform').onsubmit=async e=>{e.preventDefault();const em=$('#le').value.trim().toLowerCase(),pw=$('#lp').value,n=$('#ln').value.trim(),er=$('#lerr');
+ if(!$('#le').checkValidity()||!em){er.textContent='Escribí un email válido.';return}if(pw.length<6){er.textContent='La contraseña necesita al menos 6 caracteres.';return}
+ const h=await hash(pw);
+ if(lmode==='up'){if(!n){er.textContent='Contanos tu nombre.';return}if(S.users[em]){er.textContent='Ya hay una cuenta con ese email. Ingresá.';return}S.users[em]={name:n,h,since:Date.now()}}
+ else{const u=S.users[em];if(!u){er.textContent='No encontramos esa cuenta. Creala en la otra pestaña.';return}if(u.h!==h){er.textContent='La contraseña no coincide.';return}}
+ S.user=em;save();userUI();close();toast(`Hola, ${esc(S.users[em].name)}`);if(view==='cuenta')renderAcct();if(view==='checkout')renderCo()};
+function userUI(){$('#uname').textContent=S.user?S.users[S.user].name:''}
+$('#userBtn').onclick=()=>{if(S.user){location.hash='cuenta'}else{lsetup('in');open($('#login'))}};
+
+/* ---------- lightbox ---------- */
+let lbList=[],lbI=0;const lb=$('#lb');
+function lbOpen(list,i){lbList=list;lbI=i;lb.querySelector('img').src=list[i];lb.classList.add('on');lb.setAttribute('aria-hidden','false')}
+function lbClose(){lb.classList.remove('on');lb.setAttribute('aria-hidden','true')}
+lb.querySelector('.x').onclick=lbClose;lb.onclick=e=>{if(e.target===lb)lbClose()};
+lb.querySelector('.pv').onclick=()=>lbOpen(lbList,(lbI-1+lbList.length)%lbList.length);lb.querySelector('.nx').onclick=()=>lbOpen(lbList,(lbI+1)%lbList.length);
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='ArrowLeft')lb.querySelector('.pv').click();if(e.key==='ArrowRight')lb.querySelector('.nx').click()});
+
+/* ---------- producto ---------- */
+let cp=null,gi=0,col=null,qn=1;
+function renderPd(id){const p=P[id];cp=p;gi=0;qn=1;col=p.colors.find(c=>c.ok);
+ const media=[...p.imgs.map(s=>({t:'i',s})),{t:'v',s:p.video,poster:p.poster}];
+ const others=Object.values(P).filter(o=>o.id!==id);
+ $('#pdWrap').innerHTML=`<nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a><span>/</span><a href="#" data-scroll="linea">Productos</a><span>/</span><span style="color:var(--ink)">${esc(p.name)}</span></nav>
+<div class="pd"><div class="gal"><div class="thumbs" role="tablist" aria-label="Fotos">${media.map((m,i)=>`<button class="${i?'':'on'} ${m.t==='v'?'vid':''}" data-g="${i}" aria-label="${m.t==='v'?'Video':'Foto '+(i+1)}"><img src="${m.t==='v'?m.poster:m.s}" alt="" loading="lazy"></button>`).join('')}</div>
+<div class="main" id="gmain"><img src="${media[0].s}" alt="${esc(p.name)}"><div class="nav2"><button data-gs="-1" aria-label="Foto anterior">${icon('i-left')}</button><button data-gs="1" aria-label="Foto siguiente">${icon('i-right')}</button></div><span class="cnt" id="gcnt">1 / ${media.length}</span></div></div>
+<div class="info"><span class="mono">${esc(p.kind)}</span><h1 style="margin-top:8px">${nm(p)}</h1><p class="sub">${esc(p.tag)}</p>
+<div><span class="pr">${fmt(p.price)}</span>${p.old?`<span class="old">${fmt(p.old)}</span>`:''}</div><div class="cuotas" style="margin-top:4px">6 cuotas sin interés de ${fmt(p.price/6)} · 10% off por transferencia</div>
+<div class="opt"><div class="lbl">Color: <b id="cname">${esc(col.n)}</b></div><div class="sw">${p.colors.map((c,i)=>`<button class="${c===col?'on':''} ${c.ok?'':'na'}" data-c="${i}" aria-label="${esc(c.n)}${c.ok?'':', próximamente'}"><i style="background:${c.c}"></i></button>`).join('')}</div></div>
+<div class="opt"><div class="lbl">Cantidad</div><div class="qty"><button data-qn="-1" aria-label="Restar">${icon('i-minus')}</button><span id="qn">1</span><button data-qn="1" aria-label="Sumar">${icon('i-plus')}</button></div></div>
+<div class="buy"><button class="btn red" id="pAdd">Agregar al carrito</button><button class="btn ghost" id="pBuy">Comprar ahora</button><button class="tbtn fav ${S.favs.includes(p.id)?'on':''}" data-fav="${p.id}" style="position:static;flex:none;width:48px;height:48px" aria-label="Favorito">${icon('i-heart')}</button></div>
+<ul class="hl">${p.hl.map(h=>`<li>${icon('i-check')}${esc(h)}</li>`).join('')}</ul>
+<div class="ship"><b style="font-weight:500">${icon('i-truck')} Calculá el envío</b><form id="shipF"><label class="sr" for="cpi">Código postal</label><input id="cpi" inputmode="numeric" maxlength="4" placeholder="Código postal (ej. 1414)"><button class="btn sm ghost">Calcular</button></form><div class="res" id="shipR">Retiro gratis en el showroom de Palermo.</div></div>
+</div></div>
+<div class="tabs"><div role="tablist" aria-label="Información">${['Descripción','Especificaciones','En la caja','Preguntas'].map((t,i)=>`<button role="tab" id="tb${i}" aria-selected="${!i}" aria-controls="tp${i}">${t}</button>`).join('')}</div>
+<div role="tabpanel" id="tp0" aria-labelledby="tb0"><p class="lead" style="color:#d8d3cb;max-width:70ch">${esc(p.desc)}</p></div>
+<div role="tabpanel" id="tp1" aria-labelledby="tb1" hidden><table class="spec"><tbody>${p.spec.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>
+<div role="tabpanel" id="tp2" aria-labelledby="tb2" hidden><div class="box">${p.box.map(b=>`<div>${icon('i-check')}${esc(b)}</div>`).join('')}</div></div>
+<div role="tabpanel" id="tp3" aria-labelledby="tb3" hidden><div class="faq">${p.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div></div></div>
+<div style="margin-top:40px">${p.feats.map(f=>`<div class="feat"><div class="fi"><img src="${f[2]}" alt="" loading="lazy"></div><div><h3>${f[0]}</h3><p>${esc(f[1])}</p></div></div>`).join('')}</div>
+<div class="related sec" style="padding-top:40px"><div class="sechead"><h2 class="h2" style="font-size:clamp(30px,4vw,46px)">Completá la línea</h2><a class="btn sm ghost" href="#comparar">Comparar los tres</a></div><div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${others.map(cardHTML).join('')}</div></div>`;
+ const main=$('#gmain');
+ function show(i){gi=(i+media.length)%media.length;const m=media[gi];$$('[data-g]').forEach(b=>b.classList.toggle('on',+b.dataset.g===gi));$('#gcnt').textContent=`${gi+1} / ${media.length}`;const old=main.querySelector('img,video');
+  const el=m.t==='v'?Object.assign(document.createElement('video'),{src:m.s,poster:m.poster,controls:true,playsInline:true,autoplay:true}):Object.assign(document.createElement('img'),{src:m.s,alt:p.name});old.replaceWith(el);main.style.cursor=m.t==='v'?'default':'zoom-in'}
+ $('.thumbs').onclick=e=>{const b=e.target.closest('[data-g]');if(b)show(+b.dataset.g)};
+ $$('[data-gs]').forEach(b=>b.onclick=e=>{e.stopPropagation();show(gi+ +b.dataset.gs)});
+ main.addEventListener('pointermove',e=>{const im=main.querySelector('img');if(!im||e.pointerType!=='mouse')return;const r=main.getBoundingClientRect();im.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`});
+ main.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&main.querySelector('img'))main.classList.add('zoom')});main.addEventListener('pointerleave',()=>main.classList.remove('zoom'));
+ main.addEventListener('click',e=>{if(e.target.closest('button')||!main.querySelector('img'))return;lbOpen(p.imgs,Math.min(gi,p.imgs.length-1))});
+ let sx=null;main.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});main.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)show(gi+(d<0?1:-1));sx=null});
+ $('.sw').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=p.colors[+b.dataset.c];if(!c.ok){toast(`${esc(p.name)} en ${esc(c.n)} llega pronto. <button onclick="location.hash='proximamente'">Ver</button>`);return}col=c;$$('[data-c]').forEach(x=>x.classList.toggle('on',x===b));$('#cname').textContent=c.n};
+ $$('[data-qn]').forEach(b=>b.onclick=()=>{qn=clamp(qn+ +b.dataset.qn,1,9);$('#qn').textContent=qn});
+ $('#pAdd').onclick=e=>add(p.id,col.n,qn,e.currentTarget);
+ $('#pBuy').onclick=()=>{add(p.id,col.n,qn);toastEl.classList.remove('on');location.hash='checkout'};
+ $('#shipF').onsubmit=e=>{e.preventDefault();const v=+$('#cpi').value,r=$('#shipR');if(!/^\d{4}$/.test($('#cpi').value)){r.textContent='Escribí un código postal de 4 números.';return}
+  const free=p.price>=FREE;const [z,t]=v>=1000&&v<1500?['CABA','24 a 48 h hábiles']:v>=1600&&v<2000?['GBA','48 a 72 h hábiles']:['tu zona','3 a 5 días hábiles'];
+  r.innerHTML=`Envío a ${z}: <b style="color:var(--ink)">${free?'gratis':fmt(7990)}</b> · llega en ${t}.`};
+ $$('[role=tab]').forEach((t,i,a)=>{t.onclick=()=>{a.forEach((x,j)=>{x.setAttribute('aria-selected',i===j);$('#tp'+j).hidden=i!==j})};t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=a[(i+(e.key==='ArrowRight'?1:-1)+a.length)%a.length];n.focus();n.click()}}});
+ const fo=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.3});$$('.feat .fi').forEach(f=>fo.observe(f));
+ $('#sbar .wrap').innerHTML=`<img src="${p.card}" alt=""><div><div class="nm">${esc(p.name)}</div><div class="pp">${fmt(p.price)} · 6 cuotas sin interés</div></div><button class="btn red sm" id="sAdd">Agregar al carrito</button>`;
+ $('#sAdd').onclick=e=>add(p.id,col.n,qn,e.currentTarget);
+ favUI()}
+function sbarCheck(){const sb=$('#sbar');if(view!=='producto'){sb.classList.remove('on');return}const b=$('#pAdd');if(!b)return;sb.classList.toggle('on',b.getBoundingClientRect().bottom<0)}
+addEventListener('scroll',()=>{if(view!=='inicio')sbarCheck()},{passive:true});
+
+/* ---------- comparar ---------- */
+function renderCmp(){const ps=Object.values(P),keys=Object.keys(ps[0].cmp);
+ $('#cmpt').innerHTML=`<thead><tr><th></th>${ps.map(p=>`<th><img src="${p.card}" alt=""><b>${esc(p.name)}</b><span style="color:#7a746b;font-size:15px">${fmt(p.price)}</span><br><button class="btn sm red" data-add="${p.id}">Agregar</button></th>`).join('')}</tr></thead><tbody>${keys.map(k=>`<tr data-k><td>${esc(k)}</td>${ps.map(p=>`<td>${esc(p.cmp[k])}</td>`).join('')}</tr>`).join('')}</tbody>`;dif()}
+function dif(){const on=$('#onlyDiff').checked;$$('#cmpt tr[data-k]').forEach(r=>{const v=$$('td',r).slice(1).map(t=>t.textContent);r.classList.toggle('diff',on&&new Set(v).size>1)})}
+$('#onlyDiff').onchange=dif;
+
+/* ---------- marca: la o se vuelve onda ---------- */
+const mr=$('#mr'),valley=$('#valley');
+function morph(){const t=mr.value/1000,e=t<.5?2*t*t:1-(-2*t+2)**2/2,dx=92*e;valley.setAttribute('d',`M${-46+dx} 0 A46 46 0 0 0 ${46+dx} 0`);$('#ghost').setAttribute('opacity',(.25*(1-e)).toFixed(2))}
+mr.oninput=morph;morph();
+let mAuto=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!mAuto&&!RM){mAuto=true;let v=0;const st=()=>{v+=14;mr.value=Math.min(v,1000);morph();if(v<1000)requestAnimationFrame(st)};setTimeout(st,500)}},{threshold:.5}).observe($('.mstage'));
+
+/* ---------- soporte ---------- */
+let fcat='Todas';
+function renderFaq(){const cats=['Todas',...new Set(FAQ.map(f=>f[0]))];$('#faqChips').innerHTML=cats.map(c=>`<button class="${c===fcat?'on':''}" data-fc="${c}">${c}</button>`).join('');
+ $('#faqList').innerHTML=FAQ.filter(f=>fcat==='Todas'||f[0]===fcat).map(f=>`<details><summary>${esc(f[1])}</summary><p>${esc(f[2])}</p></details>`).join('')}
+$('#faqChips').onclick=e=>{const b=e.target.closest('[data-fc]');if(b){fcat=b.dataset.fc;renderFaq()}};renderFaq();
+$('#cform').onsubmit=e=>{e.preventDefault();const n=$('#cn'),m=$('#ce'),x=$('#cx'),er=$('#cerr');er.textContent='';
+ if(!n.value.trim()){er.textContent='Falta tu nombre.';n.focus();return}if(!m.checkValidity()||!m.value){er.textContent='Revisá el email.';m.focus();return}if(x.value.trim().length<10){er.textContent='Contanos un poco más (al menos 10 caracteres).';x.focus();return}
+ S.msgs.push({n:n.value,e:m.value,m:$('#cm').value,p:$('#cp').value,x:x.value,at:Date.now()});save();$('#cform').hidden=true;$('#cok').classList.add('on')};
+$('#cagain').onclick=()=>{$('#cform').reset();$('#cform').hidden=false;$('#cok').classList.remove('on')};
+
+/* ---------- cuenta ---------- */
+let acctTab='pedidos';
+const ST=['Confirmado','Preparando','En camino','Entregado'];
+function orderHTML(o){const age=(Date.now()-o.at)/36e5,st=age>72?3:age>24?2:age>1?1:0;return `<div class="order"><div class="hd"><div><b style="font-weight:500">Pedido ${esc(o.id)}</b><div class="fs">${new Date(o.at).toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'})} · ${esc(o.pay)}</div></div><div style="text-align:right"><b style="font-weight:500">${fmt(o.total)}</b><div class="fs">${ST[st]}</div></div></div><div class="its">${o.items.map(l=>`<img src="${ALL[l.id].card}" alt="${esc(ALL[l.id].name)}" title="${esc(ALL[l.id].name)} ×${l.qty}">`).join('')}</div><div class="steps">${ST.map((_,i)=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div></div>`}
+function renderAcct(){const w=$('#acctWrap');
+ if(!S.user){w.innerHTML=`<span class="mono">Mi cuenta</span><h1 class="h2" style="margin-top:10px">Ingresá a tu cuenta</h1><p class="lead" style="margin:16px 0 26px">Seguí tus pedidos, guardá favoritos y comprá más rápido.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="aIn">Ingresar</button><button class="btn ghost" id="aUp">Crear cuenta</button></div>${S.favs.length?`<h2 style="font-size:28px;margin:60px 0 20px">Tus favoritos</h2><div class="grid3">${S.favs.filter(f=>P[f]).map(f=>cardHTML(P[f])).join('')}</div>`:''}`;
+  $('#aIn').onclick=()=>{lsetup('in');open($('#login'))};$('#aUp').onclick=()=>{lsetup('up');open($('#login'))};favUI();return}
+ const u=S.users[S.user],mine=S.orders.filter(o=>o.user===S.user).sort((a,b)=>b.at-a.at);
+ const tabs=[['pedidos','Mis pedidos'],['favs','Favoritos'],['datos','Mis datos']];
+ let body='';
+ if(acctTab==='pedidos')body=mine.length?mine.map(orderHTML).join(''):`<div class="empty">Todavía no hiciste ningún pedido.<br><br><a class="btn sm" href="#" data-scroll="linea">Ver la línea</a></div>`;
+ if(acctTab==='favs')body=S.favs.length?`<div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">${S.favs.filter(f=>P[f]).map(f=>cardHTML(P[f])).join('')}</div>`:`<div class="empty">Tocá el corazón de un producto para guardarlo acá.</div>`;
+ if(acctTab==='datos')body=`<form id="dform" style="max-width:520px"><div class="field"><label for="dn">Nombre</label><input id="dn" value="${esc(u.name)}"></div><div class="field"><label for="dm">Email</label><input id="dm" value="${esc(S.user)}" disabled></div><div class="field"><label for="dd">Dirección de envío</label><input id="dd" value="${esc(u.addr||'')}" placeholder="Calle, número, piso"></div><div class="two"><div class="field"><label for="dc">Ciudad</label><input id="dc" value="${esc(u.city||'')}"></div><div class="field"><label for="dz">Código postal</label><input id="dz" value="${esc(u.zip||'')}" inputmode="numeric" maxlength="4"></div></div><button class="btn">Guardar cambios</button></form>`;
+ w.innerHTML=`<span class="mono">Mi cuenta</span><h1 class="h2" style="margin:10px 0 36px">Hola, ${esc(u.name)}.</h1><div class="acct"><nav>${tabs.map(t=>`<button class="${acctTab===t[0]?'on':''}" data-at="${t[0]}">${t[1]}</button>`).join('')}<button data-at="out">Cerrar sesión</button></nav><div>${body}</div></div>`;
+ $$('[data-at]',w).forEach(b=>b.onclick=()=>{if(b.dataset.at==='out'){S.user=null;save();userUI();toast('Cerraste sesión');renderAcct();return}acctTab=b.dataset.at;renderAcct()});
+ const df=$('#dform');if(df)df.onsubmit=e=>{e.preventDefault();Object.assign(u,{name:$('#dn').value.trim()||u.name,addr:$('#dd').value,city:$('#dc').value,zip:$('#dz').value});save();userUI();toast('Datos guardados');renderAcct()};
+ favUI()}
+
+/* ---------- checkout ---------- */
+let co={step:0,d:{}};
+function renderCo(){const w=$('#coWrap');
+ if(co.done){const o=co.done;w.innerHTML=`<div style="max-width:640px;margin:0 auto;text-align:center"><svg style="width:110px;height:60px;margin:0 auto 20px"><use href="#iso"/></svg><span class="mono">Pedido ${esc(o.id)}</span><h1 class="h2" style="margin:14px 0">¡Gracias, ${esc(o.name)}!</h1><p class="lead" style="margin:0 auto 24px">Tu pedido está confirmado. Te mandamos el detalle a ${esc(o.email)} y te avisamos cuando salga.</p><div style="text-align:left">${orderHTML(o)}</div><p class="demo" style="text-align:left">Esto es una demostración: no se cobró nada ni se envió ningún email.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#inicio">Volver al inicio</a>${S.user?'<a class="btn ghost" href="#cuenta">Ver mis pedidos</a>':''}</div></div>`;return}
+ if(!S.cart.length){w.innerHTML=`<div class="empty" style="max-width:560px;margin:40px auto">Tu carrito está vacío.<br><br><a class="btn sm" href="#" data-scroll="linea">Ver la línea</a></div>`;return}
+ const u=S.user?S.users[S.user]:{},d=co.d,s=sub(),ds=disc(),ship=d.method==='retiro'||s-ds>=FREE?0:7990,tr=d.pay==='transfer'?Math.round((s-ds)*.1):0,total=s-ds-tr+ship;
+ const names=['Contacto','Envío','Pago'];
+ const steps=`<div class="costeps">${names.map((n,i)=>`${i?'<b></b>':''}<span class="${i===co.step?'on':i<co.step?'done':''}"><i>${i<co.step?'✓':i+1}</i>${n}</span>`).join('')}</div>`;
+ let f='';
+ if(co.step===0)f=`<form id="cof" novalidate>${S.user?'':`<p class="demo">¿Ya tenés cuenta? <button type="button" class="lnk" id="coLog" style="color:var(--ink)">Ingresá</button> para completar más rápido.</p>`}<div class="field"><label for="k1">Email</label><input id="k1" type="email" autocomplete="email" required value="${esc(d.email||S.user||'')}"></div><div class="two"><div class="field"><label for="k2">Nombre y apellido</label><input id="k2" autocomplete="name" required value="${esc(d.name||u.name||'')}"></div><div class="field"><label for="k3">Teléfono</label><input id="k3" type="tel" autocomplete="tel" value="${esc(d.tel||'')}"></div></div><p class="err" id="coErr"></p><button class="btn">Continuar al envío</button></form>`;
+ if(co.step===1)f=`<form id="cof" novalidate><div class="radio" style="margin-bottom:20px"><label><input type="radio" name="m" value="domicilio" ${d.method!=='retiro'?'checked':''}><span>Envío a domicilio<small>CABA y GBA 24 a 72 h · interior 3 a 5 días</small></span><span class="r">${s-ds>=FREE?'Gratis':fmt(7990)}</span></label><label><input type="radio" name="m" value="retiro" ${d.method==='retiro'?'checked':''}><span>Retiro en el showroom<small>Gorriti 4800, Palermo · desde mañana</small></span><span class="r">Gratis</span></label></div><div id="addrF" ${d.method==='retiro'?'hidden':''}><div class="field"><label for="k4">Dirección</label><input id="k4" autocomplete="street-address" value="${esc(d.addr||u.addr||'')}"></div><div class="two"><div class="field"><label for="k5">Ciudad</label><input id="k5" autocomplete="address-level2" value="${esc(d.city||u.city||'')}"></div><div class="field"><label for="k6">Código postal</label><input id="k6" inputmode="numeric" maxlength="4" autocomplete="postal-code" value="${esc(d.zip||u.zip||'')}"></div></div><div class="field"><label for="k7">Provincia</label><select id="k7">${['Ciudad de Buenos Aires','Buenos Aires','Córdoba','Santa Fe','Mendoza','Tucumán','Neuquén','Otra'].map(x=>`<option ${d.prov===x?'selected':''}>${x}</option>`).join('')}</select></div></div><p class="err" id="coErr"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn ghost" id="coBack">Volver</button><button class="btn">Continuar al pago</button></div></form>`;
+ if(co.step===2)f=`<form id="cof"><div class="radio"><label><input type="radio" name="p" value="mp" ${!d.pay||d.pay==='mp'?'checked':''}><span>Mercado Pago<small>Dinero en cuenta, débito o crédito</small></span></label><label><input type="radio" name="p" value="card" ${d.pay==='card'?'checked':''}><span>Tarjeta de crédito<small>Hasta 6 cuotas sin interés</small></span><select id="cuo" aria-label="Cuotas" style="width:auto;min-height:40px;margin-left:auto">${[1,3,6].map(c=>`<option value="${c}" ${d.cuo==c?'selected':''}>${c} ${c>1?'cuotas':'pago'} de ${fmt(total/c)}</option>`).join('')}</select></label><label><input type="radio" name="p" value="transfer" ${d.pay==='transfer'?'checked':''}><span>Transferencia bancaria<small>10% de descuento</small></span><span class="r" style="color:var(--red2)">-10%</span></label></div><p class="demo">Tienda de demostración: al confirmar no se cobra nada ni se piden datos de tarjeta.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn ghost" id="coBack">Volver</button><button class="btn red">Confirmar pedido · ${fmt(total)}</button></div></form>`;
+ w.innerHTML=`<span class="mono">Finalizar compra</span><h1 class="h2" style="margin-top:10px">Ya casi es tuyo.</h1>${steps}<div class="co"><div>${f}</div><aside class="sum"><h2 style="font-size:22px;font-weight:400;margin-bottom:8px">Resumen</h2>${S.cart.map(l=>{const p=ALL[l.id];return `<div class="li"><img src="${p.card}" alt=""><div>${esc(p.name)}<small>${esc(l.color)} · ×${l.qty}</small></div><span>${fmt(p.price*l.qty)}</span></div>`}).join('')}<div class="tot"><div><span>Subtotal</span><span>${fmt(s)}</span></div>${ds?`<div><span>Descuento ${esc(S.code)}</span><span>-${fmt(ds)}</span></div>`:''}${tr?`<div><span>Transferencia -10%</span><span>-${fmt(tr)}</span></div>`:''}<div><span>Envío</span><span>${co.step<1?'A calcular':ship?fmt(ship):'Gratis'}</span></div><div class="g"><span>Total</span><span>${fmt(total)}</span></div></div></aside></div>`;
+ const form=$('#cof'),err=$('#coErr');
+ const back=$('#coBack');if(back)back.onclick=()=>{co.step--;renderCo();scrollTo(0,0)};
+ const lg=$('#coLog');if(lg)lg.onclick=()=>{lsetup('in');open($('#login'))};
+ $$('input[name=m]').forEach(r=>r.onchange=()=>{d.method=r.value;const g=id=>{const x=$(id);return x?x.value:''};Object.assign(d,{addr:g('#k4'),city:g('#k5'),zip:g('#k6'),prov:g('#k7')});renderCo()});
+ $$('input[name=p]').forEach(r=>r.onchange=()=>{d.pay=r.value;renderCo()});
+ const cuo=$('#cuo');if(cuo)cuo.onchange=()=>{d.cuo=+cuo.value;d.pay='card';renderCo()};
+ form.onsubmit=e=>{e.preventDefault();
+  if(co.step===0){const em=$('#k1'),nm2=$('#k2');if(!em.value||!em.checkValidity()){err.textContent='Revisá el email.';em.focus();return}if(nm2.value.trim().length<3){err.textContent='Escribí tu nombre y apellido.';nm2.focus();return}Object.assign(d,{email:em.value.trim(),name:nm2.value.trim(),tel:$('#k3').value});co.step=1}
+  else if(co.step===1){d.method=$('input[name=m]:checked').value;if(d.method==='domicilio'){const a=$('#k4'),z=$('#k6');if(a.value.trim().length<4){err.textContent='Falta la dirección.';a.focus();return}if(!/^\d{4}$/.test(z.value)){err.textContent='El código postal tiene 4 números.';z.focus();return}Object.assign(d,{addr:a.value,city:$('#k5').value,zip:z.value,prov:$('#k7').value})}co.step=2}
+  else{d.pay=$('input[name=p]:checked').value;const o={id:'ONDA-'+Math.floor(10000+Math.random()*89999),at:Date.now(),user:S.user||null,email:d.email,name:d.name.split(' ')[0],items:S.cart.map(l=>({...l})),total,pay:{mp:'Mercado Pago',card:'Tarjeta · '+(d.cuo||1)+' cuota'+((d.cuo||1)>1?'s':''),transfer:'Transferencia'}[d.pay]};
+   S.orders.push(o);S.cart=[];S.code='';if(S.user){const uu=S.users[S.user];if(d.addr&&!uu.addr)Object.assign(uu,{addr:d.addr,city:d.city,zip:d.zip})}save();cartUI();co={step:0,d:{},done:o}}
+  renderCo();scrollTo(0,0)}}
+
+/* ---------- vistas ---------- */
+let view='';
+const VIEWS=['inicio','comparar','marca','proximamente','soporte','cuenta','checkout'];
+function route(){let h=location.hash.slice(1)||'inicio';let v=P[h]?'producto':VIEWS.includes(h)?h:'inicio';
+ const was=view;view=v;$$('.view').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
+ $$('.nav ul a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+h));
+ $('#mega').classList.remove('on');$('#megaBtn').setAttribute('aria-expanded','false');$('#mnav').classList.remove('on');close();
+ if(v==='producto')renderPd(h);if(v==='comparar')renderCmp();if(v==='cuenta')renderAcct();if(v==='checkout'){if(co.done&&was!=='checkout')co={step:0,d:{}};renderCo()}
+ $('#sbar').classList.remove('on');
+ if(v!=='inicio')$$('#reels video').forEach(x=>x.pause());
+ const mv=$('#v-marca video');if(v==='marca')mv.play().catch(()=>{});else mv.pause();
+ scrollTo(0,0);
+ if(v==='inicio'){requestAnimationFrame(()=>{seqs.forEach(s=>s.size());onScroll()})}
+ document.title=(v==='producto'?P[h].name+' — ':v==='inicio'?'':h.charAt(0).toUpperCase()+h.slice(1)+' — ')+'onda — sonido que se expande'}
+addEventListener('hashchange',route);
+
+/* menú */
+const megaBtn=$('#megaBtn'),mega=$('#mega');
+megaBtn.onclick=()=>{const on=!mega.classList.contains('on');mega.classList.toggle('on',on);megaBtn.setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{if(!e.target.closest('#mega')&&!e.target.closest('#megaBtn'))mega.classList.remove('on')});
+$('#burger').onclick=()=>$('#mnav').classList.add('on');$('#mclose').onclick=()=>$('#mnav').classList.remove('on');
+
+/* inicio */
+favUI();cartUI();userUI();route();
+}
+</script>
+</body>
+</html>

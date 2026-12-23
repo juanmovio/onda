@@ -1,0 +1,1 @@
+"D:\Program Files (x86)\Adobe\Adobe After Effects 2026\Support Files\aerender.exe" -project "C:\Users\pc\Documents\onda\ae\onda-pro-motion-v3.aep" > "C:\Users\pc\Documents\onda\ae\render_v3.log" 2>&1

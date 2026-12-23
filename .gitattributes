@@ -1,0 +1,5 @@
+/02_uno/after/bud_30.mov filter=lfs diff=lfs merge=lfs -text
+/03_pro/motion/onda-pro-ae.mp4 filter=lfs diff=lfs merge=lfs -text
+/05_linea/motion/onda-linea-v1.mp4 filter=lfs diff=lfs merge=lfs -text
+/05_linea/motion/onda-linea.mp4 filter=lfs diff=lfs merge=lfs -text
+/06_behance/onda-carrusel-4k.mp4 filter=lfs diff=lfs merge=lfs -text
